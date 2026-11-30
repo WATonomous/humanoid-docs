@@ -44,7 +44,7 @@ PioneerNet isn't better at everything: it is weaker than PioneerNet-B with a wet
 
 ## Results on other tasks
 
-PioneerNet was only trained on peg-insertion scenes, so we also tested it on two other tasks with a diffusion-transformer policy, against DINOv3 (RGB). The policy, its initial weights, the data and the training settings were the same for both encoders.
+PioneerNet's simulated training frames were all from peg insertion, so it was also tested on two tasks whose scenes it never saw, with a diffusion-transformer (DiT) policy, against DINOv3 (RGB). For both encoders the DiT started from the same weights and was trained on the same data with the same settings.
 
 **Cube pick-and-place.** PioneerNet learns faster; both end up close with enough training.
 
