@@ -8,6 +8,10 @@ sidebar_position: 2.75
 
 **PioneerNet** is our own vision encoder: the part of a policy that turns camera images into features. It sees colour **and depth**, and it is built to keep working when the scene changes: new lighting, shadows, clutter, or a room it has never seen. Off-the-shelf encoders like DINOv3, which [Pioneer-1](./pioneer-1) uses today, fall apart in those conditions.
 
+![](/img/humanoid/pioneernet/pioneernet-vs-dinov3.mp4 "poster=/img/humanoid/pioneernet/pioneernet-vs-dinov3.jpg")
+
+*Two rooms neither encoder was trained in. With PioneerNet the policy inserts the peg; with DINOv3 it never grasps it. Same layout and policy setup, frozen encoders. PioneerNet succeeds in 61% of these trials on average, so it doesn't win every one.*
+
 The current version, **v13**, is a DINOv3 ViT-B/16 (86M parameters), the same network as Pioneer-1's encoder. It reads 256×320 frames and is used **frozen**.
 
 ## How it is trained
@@ -23,6 +27,8 @@ The real backgrounds are what make it generalise. Without them, the same recipe 
 ## Results in simulation
 
 Bimanual peg insertion on the 8-DoF arms. Every encoder is frozen under the same policy, and each number is the success rate averaged over 3 training seeds. "Unseen rooms" averages four environments that no encoder or policy was trained in: a room, a warehouse, an outdoor scene and a kitchen. PioneerNet-B is the previous version; DINOv3 is the off-the-shelf ViT-B/16.
+
+![Test conditions seen by the chest camera: clean, hard shadows, clutter, sun glare, and four unseen rooms](/img/humanoid/pioneernet/pioneernet-test-scenes.jpg)
 
 | Condition | v13 | PioneerNet-B | DINOv3 |
 | --- | ---: | ---: | ---: |
