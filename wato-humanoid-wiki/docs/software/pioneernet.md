@@ -1,0 +1,80 @@
+---
+title: PioneerNet Vision Encoder
+description: PioneerNet, our RGB-D vision encoder. It keeps working under new lighting and in rooms it never saw, where off-the-shelf DINOv3 fails.
+sidebar_position: 2.75
+---
+
+# PioneerNet Vision Encoder
+
+**PioneerNet** is our own vision encoder: the part of a policy that turns camera images into features. It sees colour **and depth**, and it is built to keep working when the scene changes: new lighting, shadows, clutter, or a room it has never seen. Off-the-shelf encoders like DINOv3, which [Pioneer-1](./pioneer-1) uses today, fall apart in those conditions.
+
+The current version, **v13**, is a DINOv3 ViT-B/16 (86M parameters), the same network as Pioneer-1's encoder. It reads 256×320 frames and is used **frozen**.
+
+## How it is trained
+
+PioneerNet is trained by **distillation**: it learns to reproduce the features of two frozen "teacher" models.
+
+- **Teachers.** DINOv2-S gives the colour features and DeFM-S the depth features. Both teachers see the clean frame.
+- **Corrupted inputs.** The student sees a corrupted copy of the same frame: lighting and colour changes, depth-sensor noise, camera jitter, and the colour or depth image switched off entirely. Matching the teachers anyway teaches it to ignore those changes, and to lean on depth when colour fails.
+- **Real-photo backgrounds.** In 60% of samples, the background behind the robot is replaced with a real indoor photo with depth, from the TUM, NYU and SUN RGB-D datasets. The table gets a real photo texture half the time.
+
+The real backgrounds are what make it generalise. Without them, the same recipe succeeds in 1% of trials in new environments; with them, 61%.
+
+## Results in simulation
+
+Bimanual peg insertion on the 8-DoF arms. Every encoder is frozen under the same policy, and each number is the success rate averaged over 3 training seeds. "Unseen rooms" averages four environments that no encoder or policy was trained in: a room, a warehouse, an outdoor scene and a kitchen. PioneerNet-B is the previous version; DINOv3 is the off-the-shelf ViT-B/16.
+
+| Condition | v13 | PioneerNet-B | DINOv3 |
+| --- | ---: | ---: | ---: |
+| Clean | **87%** | 85% | 77% |
+| New lighting | **83%** | 66% | 0% |
+| Shadows | **75%** | 13% | 2% |
+| Clutter | **72%** | 54% | 4% |
+| **Unseen rooms** | **61%** | 9% | 0% |
+
+The 61% holds up on fresh test layouts that were never used to choose a model (60%). DINOv3 scores 0% in all 12 of its unseen-room runs, and often doesn't even grasp the peg.
+
+PioneerNet isn't better at everything: it is weaker than PioneerNet-B with a wet camera lens (39% vs 65%), a changed background (30% vs 44%) and recoloured objects (68% vs 74%).
+
+## Results on other tasks
+
+PioneerNet was only trained on peg-insertion scenes, so we also tested it on two other tasks with a diffusion-transformer policy, against DINOv3 (RGB). The policy, its initial weights, the data and the training settings were the same for both encoders.
+
+**Cube pick-and-place.** PioneerNet learns faster; both end up close with enough training.
+
+| Milestone | PioneerNet | DINOv3 |
+| --- | ---: | ---: |
+| 12 reference starts after 5,120 updates | **11/12** | 6/12 |
+| Same starts after 6,144 updates | **12/12** | 8/12 |
+| 24 new starts after 6,144 updates | **23/24** | 21/24 |
+
+**Drawer stow** (supervised fine-tuning before RL):
+
+| Stage | PioneerNet | DINOv3 |
+| --- | ---: | ---: |
+| Open the drawer | 49/50 | 50/50 |
+| Place the first block | **41/50** | 35/50 |
+| Place the second block | **30/50** | 20/50 |
+| **Complete the task** | **30/50 (60%)** | 19/50 (38%) |
+
+:::note
+These are single training runs, and they compare PioneerNet with depth against DINOv3 without depth, so part of the gain may come from depth itself.
+:::
+
+## Using it
+
+The weights are on Hugging Face at [`spiffy106/pioneernet`](https://huggingface.co/spiffy106/pioneernet); no login is needed.
+
+```python
+from humanoid_robot_learning.vision.pioneernet import load_pioneernet
+
+enc = load_pioneernet("hf:spiffy106/pioneernet/pioneernet.pt", device="cuda")   # frozen
+cls, grid = enc.encode(rgb, depth)   # rgb (N, 3, H, W) in [0, 1]; depth (N, H, W) in metres
+# cls: (N, 768) class token; grid: (N, 768, 16, 20) patch features
+```
+
+- **Depth must be metric** (float metres, 0 = no reading). Passing `depth=None` blanks the depth input, but colour-only use hasn't been benchmarked.
+- **Keep it frozen.** Fine-tuning it with a policy cost robustness in our tests.
+- **The patch grid is 16×20, not square.** Code that assumes a square grid needs the real height and width.
+
+The code, the full results and the training recipe are in [`vision/pioneernet`](https://github.com/WATonomous/pioneer_humanoid/tree/pioneernet-v13/src/robot_learning/humanoid_robot_learning/vision/pioneernet), added in [WATonomous/pioneer_humanoid#624](https://github.com/WATonomous/pioneer_humanoid/pull/624).

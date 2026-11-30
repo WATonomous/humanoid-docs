@@ -12,6 +12,7 @@ Software and machine learning for Pioneer, split by topic:
 - [VR Teleoperation](./vr-teleoperation) — driving the arms in sim with Quest controllers and recording training data
 - [Data Collection](./data-collection) — the light-box workspace for collecting manipulation data
 - [Pioneer-1 Manipulation](./pioneer-1) — our flow-matching policy: picks the object named in the prompt, how it is built, and its results
+- [PioneerNet Vision Encoder](./pioneernet) — our RGB-D vision encoder that keeps working under new lighting and in unseen rooms
 - [Cloth Folding](./cloth-folding) — one Pioneer-1 policy folding pants and t-shirts, chosen by prompt
 - [Reinforcement Learning](./reinforcement-learning) — in-hand manipulation RL and task environments
 - [Locomotion](./locomotion) — RL walking, rough terrain, stairs, snow, motion imitation and boxing
