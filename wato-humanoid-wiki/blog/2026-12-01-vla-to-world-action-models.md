@@ -1,6 +1,6 @@
 ---
 slug: vla-to-world-action-models
-title: "From VLAs to World Action Models: Robot Manipulation Learning, 2025 to 2026"
+title: "From VLAs to World Action Models · A History of Robot Learning, Part 2"
 authors: [wilson]
 tags: [software, imitation-learning]
 ---
