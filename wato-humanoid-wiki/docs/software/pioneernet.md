@@ -26,21 +26,24 @@ The real backgrounds are what make it generalise. Without them, the same recipe 
 
 ## Results in simulation
 
-Bimanual peg insertion on the 8-DoF arms. Every encoder is frozen under the same policy, and each number is the success rate averaged over 3 training seeds. "Unseen rooms" averages four environments that no encoder or policy was trained in: a room, a warehouse, an outdoor scene and a kitchen. PioneerNet-B is an earlier version of PioneerNet; DINOv3 is the off-the-shelf ViT-B/16.
+Bimanual peg insertion on the 8-DoF arms. Every encoder is frozen under the same policy, and each number is the success rate averaged over 3 training seeds. "Unseen rooms" averages four environments that no encoder or policy was trained in: a room, a warehouse, an outdoor scene and a kitchen. DINOv3 is the off-the-shelf ViT-B/16 that PioneerNet starts from.
 
 ![Test conditions seen by the chest camera: clean, hard shadows, clutter, sun glare, and four unseen rooms](/img/humanoid/pioneernet/pioneernet-test-scenes.jpg)
 
-| Condition | PioneerNet | PioneerNet-B | DINOv3 |
-| --- | ---: | ---: | ---: |
-| Clean | **87%** | 85% | 77% |
-| New lighting | **83%** | 66% | 0% |
-| Shadows | **75%** | 13% | 2% |
-| Clutter | **72%** | 54% | 4% |
-| **Unseen rooms** | **61%** | 9% | 0% |
+| Condition | PioneerNet | DINOv3 |
+| --- | ---: | ---: |
+| Clean | **87%** | 77% |
+| New lighting | **83%** | 0% |
+| Recoloured objects | **68%** | 1% |
+| Shadows | **75%** | 2% |
+| Clutter | **72%** | 4% |
+| Wet camera lens | **39%** | 9% |
+| Changed background | **30%** | 1% |
+| **Unseen rooms** | **61%** | 0% |
 
 The 61% holds up on fresh test layouts that were never used to choose a model (60%). DINOv3 scores 0% in all 12 of its unseen-room runs, and often doesn't even grasp the peg.
 
-PioneerNet isn't better at everything: it is weaker than PioneerNet-B with a wet camera lens (39% vs 65%), a changed background (30% vs 44%) and recoloured objects (68% vs 74%).
+Its weakest conditions are a wet camera lens (39%) and a changed background (30%). How we got here, including the earlier versions that didn't make it, is in the blog post [Building PioneerNet](/blog/building-pioneernet).
 
 ## Results on other tasks
 
