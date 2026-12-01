@@ -74,6 +74,14 @@ PioneerNet's simulated training frames were all from peg insertion, so it was al
 These are single training runs, and they compare PioneerNet with depth against DINOv3 without depth, so part of the gain may come from depth itself.
 :::
 
+## Limitations
+
+PioneerNet trades generality for robustness on this robot's tabletop tasks.
+
+- **Built for tabletop manipulation.** It learns to describe everything that isn't the robot, the table or the objects on it the same way, whatever is really there. Tasks whose target is off the table, such as a shelf, a cabinet or a door, would need those objects included in distillation.
+- **Simulation only so far.** The robot, objects and depth it was trained on are simulated; only the backgrounds are real photos. It hasn't been tested on the real robot or a real D455 depth stream.
+- **Narrower than DINOv3.** Its foreground training data is a single simulated task, so it probably keeps less of DINOv3's general visual knowledge. Robustness tests on drawer stow, a task it never saw in training, are running now.
+
 ## Using it
 
 The weights are on Hugging Face at [`spiffy106/pioneernet`](https://huggingface.co/spiffy106/pioneernet); no login is needed.
