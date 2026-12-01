@@ -48,6 +48,23 @@ The change that worked was to stop inventing clutter and use real rooms. In 60% 
 
 We tested this on a version without PioneerNet-B's additions, called B2a: back to small DINOv2-S and DeFM-S teachers, no synthetic boxes, no extra scenes. B2a alone scored 0.5% in the unseen rooms. Adding the real photos to it, and nothing else, gave **61%**. That is PioneerNet.
 
+### All the encoders side by side
+
+The encoders in the table, in the order we built them:
+
+- **DINOv3 (off the shelf):** Meta's DINOv3 ViT-B/16, used as downloaded and colour only. It's Pioneer-1's current encoder and the starting point for our ViT-based encoders.
+- **v5 (ResNet-18):** our first working encoder. A small 12M-parameter network that sees colour and depth, distilled from DINOv2-S and DeFM-S.
+- **PioneerNet-B:** the scaled-up attempt from Step 2. A DINOv3 ViT-B/16 with depth, large DINOv3-L and DeFM-L teachers, and synthetic boxes and panels.
+- **B2a:** the same ViT-B/16 student with small DINOv2-S and DeFM-S teachers, and no scene corruption at all. It's the baseline for the real-photo test.
+- **PioneerNet:** B2a plus the real indoor photos. This is the one we adopted.
+
+Each column is the policy's success rate, as a percentage of trials, in one test condition:
+
+- **Clean:** the scene the policy was trained in, on new peg and hole positions.
+- **Lighting:** the same scene with the lights changed.
+- **Shadows:** hard shadows cast across the table.
+- **Unseen rooms:** the average over the living room, warehouse, outdoor scene and kitchen.
+
 | Encoder | Clean | Lighting | Shadows | Unseen rooms |
 | --- | ---: | ---: | ---: | ---: |
 | DINOv3 (off the shelf) | 77% | 0% | 2% | 0% |
