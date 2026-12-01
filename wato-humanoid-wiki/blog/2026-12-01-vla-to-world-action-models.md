@@ -25,7 +25,7 @@ Five things happened:
 *Figure 1: Knowledge insulation. The backbone learns from discrete tokens; the action expert's gradients are cut off from it. Figure from [Driess et al., 2025](https://arxiv.org/abs/2505.23705).*
 
 - Bolting a fresh action expert onto a VLM has a cost: its gradients flow into the backbone and erode what the VLM knew, and training is slow.
-- Physical Intelligence's fix: train the backbone on FAST action tokens and web data, and **stop the action expert's gradients** from reaching it.
+- Physical Intelligence's fix: train the backbone on FAST action tokens and web data, and **stop the action expert's gradients** from reaching it. The loss is the sum of Part 1's two: cross-entropy on tokens for the backbone, flow-matching MSE for the expert.
 - The result keeps both sides: token-speed training and language following, flow-matching speed at run time. This is the recipe behind π₀.₅.
 
 ### Real-time chunking (June 2025)
@@ -47,6 +47,7 @@ Five things happened:
 - Imitation is capped by the demonstrator, and it never learns from the robot's own mistakes. RECAP adds RL on real robots.
 - A separate **value function** (a small VLM) predicts how close the robot is to finishing. From it comes an **advantage**: was this action better than expected?
 - The VLA is trained on demonstrations, its own rollouts and human corrections together, with the advantage as an input. At run time it is always told "better than expected".
+- **There is no new loss.** It is the same imitation loss, with the advantage as an extra input. The RL changes the data and the conditioning, not the objective.
 - On the hardest tasks it more than doubled throughput and roughly halved failures. One run made espresso for 13 hours straight. No open weights.
 - The open counterpart in simulation is **SimpleVLA-RL** (September 2025): online RL with simple success rewards lifted OpenVLA-OFT on LIBERO from 17.3% to 91.7%, starting from one demonstration per task.
 
@@ -120,6 +121,7 @@ Not every model kept π₀'s shape. Three changed the architecture itself.
 Every model so far is built on a VLM, trained on images and text. It knows what a mug is, but not much about how a mug moves when pushed. A **world action model** (WAM) starts instead from a **video model**, which has learned how scenes change over time, and trains it to output actions as well.
 
 - **Why video:** it learns dynamics, and it can train on video with **no action labels**: internet video, human video, other robots.
+- **How they are trained:** one denoising loss, usually flow matching, over video latents and actions together. Video with no actions still trains the video part.
 - **How actions come out:** generate future frames and infer the actions from them; denoise video and actions together; or use video prediction only as a training signal.
 - **The cost:** video models are big and slow. NVIDIA cites a 3 to 4× slowdown versus a VLA.
 
