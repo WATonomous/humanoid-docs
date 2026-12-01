@@ -47,7 +47,7 @@ Its weakest conditions are a wet camera lens (39%) and a changed background (30%
 
 ## Results on other tasks
 
-PioneerNet's simulated training frames were all from peg insertion, so it was also tested on two tasks whose scenes it never saw, with a diffusion-transformer (DiT) policy, against DINOv3 (RGB). For both encoders the DiT started from the same weights and was trained on the same data with the same settings.
+PioneerNet's simulated training frames were all from peg insertion, so it was also tested on two tasks whose scenes it never saw, inside [Pioneer-1](./pioneer-1), against Pioneer-1's stock DINOv3 encoder (RGB). For both encoders the policy started from the same weights and was trained on the same data with the same settings.
 
 **Cube pick-and-place.** PioneerNet learns faster; both end up close with enough training.
 

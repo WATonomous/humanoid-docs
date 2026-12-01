@@ -105,6 +105,6 @@ We chose PioneerNet because the unseen rooms are what the real robot will face, 
 
 ## Next
 
-PioneerNet has also been tested by a teammate on two other tasks with a diffusion-transformer policy (cube pick-and-place and drawer stow), where it learned faster and finished more drawer-stow tasks than DINOv3; the numbers are on the [PioneerNet page](/software/pioneernet). We're now running the same robustness tests on drawer stow, a task PioneerNet never saw in training, and the plan is to make it the vision encoder for Pioneer-1.
+A teammate has already swapped PioneerNet into [Pioneer-1](/software/pioneer-1), our manipulation policy, in place of its stock DINOv3 encoder, and trained it on two other tasks: cube pick-and-place and drawer stow. With PioneerNet it learned faster and finished more drawer-stow tasks (60% vs 38%); the numbers are on the [PioneerNet page](/software/pioneernet). We're now running the same robustness tests on drawer stow, a task PioneerNet never saw in training, and the plan is to make PioneerNet Pioneer-1's default vision encoder.
 
 **Links:** [PioneerNet docs](/software/pioneernet) · [Weights on Hugging Face](https://huggingface.co/spiffy106/pioneernet) · [Code](https://github.com/WATonomous/pioneer_humanoid/pull/624)
