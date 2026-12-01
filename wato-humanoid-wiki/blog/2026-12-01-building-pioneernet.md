@@ -1,6 +1,6 @@
 ---
 slug: building-pioneernet
-title: "Building PioneerNet: Why Real Photos Beat Synthetic Clutter"
+title: "Building PioneerNet: From 0% to 61% in Rooms the Robot Has Never Seen"
 authors: [allen]
 tags: [software, imitation-learning]
 ---
