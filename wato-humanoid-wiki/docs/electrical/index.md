@@ -10,6 +10,7 @@ The electrical system of the WATonomous Humanoid, split into:
 
 - **[Power Architecture](./power-architecture)**: the planned full-body system. A 12S7P battery pack feeds a main distribution box, which feeds one PDU per limb. Also covers the battery pack, current budget and the custom PDU board.
 - **[Arm Test Setup](./arm-test-setup)**: the current bench setup for the 6 DOF arm, powered from a 51.2 V battery and controlled over CAN from a laptop via a CANable USB adapter.
+- **[Limb PDB](./limb-pdb)**: the limb power distribution boards that protect, switch and monitor every arm and leg motor on its own channel, with design and test pages.
 
 ## CAN Bus
 
