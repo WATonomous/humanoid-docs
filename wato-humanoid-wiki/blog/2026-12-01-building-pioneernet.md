@@ -19,7 +19,7 @@ Every encoder is judged the same way: freeze it, train the same policy on top of
 
 - **Task:** bimanual peg insertion on the 8-DoF arms, in MuJoCo.
 - **Cameras:** a chest RGB-D camera and a wrist camera, at 256×320.
-- **Policy:** a transformer behaviour-cloning policy (512 wide, 4 + 7 layers), trained for 30,000 steps on 147–160 demonstrations.
+- **Policy:** an ACT-style transformer (512 wide, 4 encoder + 7 decoder layers) that learns by imitating 144 scripted demonstrations, trained for 30,000 steps. From the encoder's features and the joint angles it predicts the next 0.8 s of arm motion. Every encoder gets exactly this policy, data and training.
 - **Evaluation:** 100 episodes in the training scene and 50 per changed condition, on layouts never used in training.
 - **Unseen rooms:** a living room, a warehouse, an outdoor scene and a kitchen that no encoder or policy ever trained in.
 
