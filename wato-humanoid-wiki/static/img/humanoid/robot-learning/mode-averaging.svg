@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260"><rect x="0.5" y="0.5" width="759" height="259" rx="10" fill="#FFFFFF" stroke="#E3E7EC"/>
+<g font-family="Inter, 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<text x="190" y="30" font-size="13" font-weight="600" fill="#1F2933" text-anchor="middle">The demonstrations</text>
+<text x="570" y="30" font-size="13" font-weight="600" fill="#1F2933" text-anchor="middle">What an L2 policy learns</text>
+<line x1="380" y1="16" x2="380" y2="244" stroke="#E3E7EC"/>
+<!-- left panel -->
+<path d="M60 140 C 120 60, 260 60, 320 140" fill="none" stroke="#7A55C8" stroke-width="2.5"/>
+<path d="M60 140 C 120 220, 260 220, 320 140" fill="none" stroke="#2F8F6B" stroke-width="2.5"/>
+<rect x="165" y="115" width="50" height="50" rx="6" fill="#D5DAE1" stroke="#8A94A3"/>
+<text x="190" y="144" font-size="11" fill="#1F2933" text-anchor="middle">obstacle</text>
+<circle cx="60" cy="140" r="7" fill="#1F2933"/><circle cx="320" cy="140" r="7" fill="#1F2933"/>
+<text x="60" y="166" font-size="12" font-weight="600" fill="#1F2933" text-anchor="middle">A</text>
+<text x="320" y="166" font-size="12" font-weight="600" fill="#1F2933" text-anchor="middle">B</text>
+<text x="190" y="68" font-size="11" fill="#7A55C8" text-anchor="middle">half go left</text>
+<text x="190" y="222" font-size="11" fill="#2F8F6B" text-anchor="middle">half go right</text>
+<!-- right panel -->
+<path d="M440 140 C 500 60, 640 60, 700 140" fill="none" stroke="#7A55C8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+<path d="M440 140 C 500 220, 640 220, 700 140" fill="none" stroke="#2F8F6B" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+<rect x="545" y="115" width="50" height="50" rx="6" fill="#D5DAE1" stroke="#8A94A3"/>
+<line x1="440" y1="140" x2="700" y2="140" stroke="#D64545" stroke-width="2.5"/>
+<circle cx="440" cy="140" r="7" fill="#1F2933"/><circle cx="700" cy="140" r="7" fill="#1F2933"/>
+<text x="440" y="166" font-size="12" font-weight="600" fill="#1F2933" text-anchor="middle">A</text>
+<text x="700" y="166" font-size="12" font-weight="600" fill="#1F2933" text-anchor="middle">B</text>
+<text x="570" y="222" font-size="11" fill="#D64545" text-anchor="middle">the average of left and right: straight into the obstacle</text>
+</g></svg>
