@@ -18,6 +18,9 @@ PioneerNet is a DINOv3 ViT-B/16 (86M parameters), the same network as Pioneer-1'
 
 PioneerNet is trained by **distillation**: it learns to reproduce the features of two frozen "teacher" models.
 
+![Diagram of PioneerNet distillation: a simulated colour and depth frame is corrupted (lighting and colour jitter, depth noise, camera jitter, real-photo backgrounds from TUM, NYU and SUN RGB-D, colour or depth switched off) and fed to the trained student, a DINOv3 ViT-B/16 with an added depth patch embedding, whose small heads predict the teachers' features; the same frame, clean, goes to the frozen DINOv2-S and DeFM-S teachers, and the loss makes the student's predictions match the teachers' features](/img/humanoid/pioneernet/pioneernet-distillation.svg)
+*How PioneerNet is trained. The student sees a corrupted frame, the frozen teachers see the same frame clean, and the student learns to produce the teachers' features anyway.*
+
 - **Teachers.** DINOv2-S gives the colour features and DeFM-S the depth features. Both teachers see the clean frame.
 - **Corrupted inputs.** The student sees a corrupted copy of the same frame: lighting and colour changes, depth-sensor noise, camera jitter, and the colour or depth image switched off entirely. Matching the teachers anyway teaches it to ignore those changes, and to lean on depth when colour fails.
 - **Real-photo backgrounds.** In 60% of samples, the background behind the robot is replaced with a real indoor photo with depth, from the TUM, NYU and SUN RGB-D datasets. The table gets a real photo texture half the time.

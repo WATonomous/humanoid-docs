@@ -27,6 +27,9 @@ Every encoder is judged the same way: freeze it, train the same policy on top of
 
 All our encoders are trained by **distillation**: a student network learns to reproduce the features of frozen "teacher" models, one for colour and one for depth, while seeing a corrupted copy of the frame the teachers see. Matching the teachers anyway teaches the student to ignore the corruption.
 
+![Diagram of PioneerNet distillation: a simulated colour and depth frame is corrupted (lighting and colour jitter, depth noise, camera jitter, real-photo backgrounds from TUM, NYU and SUN RGB-D, colour or depth switched off) and fed to the trained student, a DINOv3 ViT-B/16 with an added depth patch embedding, whose small heads predict the teachers' features; the same frame, clean, goes to the frozen DINOv2-S and DeFM-S teachers, and the loss makes the student's predictions match the teachers' features](/img/humanoid/pioneernet/pioneernet-distillation.svg)
+*The final PioneerNet recipe. Each version below changes the teachers, the corruptions or both.*
+
 ## Step 1: a small RGB-D encoder (v5)
 
 The first version that worked was a 12M-parameter ResNet-18, distilled from DINOv2-S (colour) and DeFM-S (depth). Seeing depth made it far more robust than DINOv3 to lighting (61% vs 0%), but it scored **0%** in the unseen rooms, the same as DINOv3.

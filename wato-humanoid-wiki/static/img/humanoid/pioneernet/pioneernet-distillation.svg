@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 872 452" width="872" height="452">
+  <rect x="-16" y="-16" width="872" height="452" rx="10" fill="#EEF6FC" stroke="#E2E6E6"/>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#566F82"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2B6FA3"/>
+    </marker>
+  </defs>
+  <g font-family="DM Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+
+    <!-- input -->
+    <rect x="4" y="150" width="150" height="104" rx="10" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+    <text x="79" y="182" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Simulated frame</text>
+    <text x="79" y="202" text-anchor="middle" font-size="12.5" fill="#566F82">colour + depth,</text>
+    <text x="79" y="219" text-anchor="middle" font-size="12.5" fill="#566F82">chest and wrist</text>
+    <text x="79" y="236" text-anchor="middle" font-size="12.5" fill="#566F82">cameras</text>
+
+    <!-- real photos -->
+    <rect x="196" y="4" width="196" height="56" rx="10" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+    <text x="294" y="28" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Real indoor photos</text>
+    <text x="294" y="47" text-anchor="middle" font-size="12.5" fill="#566F82">TUM, NYU, SUN RGB-D</text>
+
+    <!-- corruption -->
+    <rect x="196" y="86" width="196" height="128" rx="10" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+    <text x="294" y="112" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Corrupt it</text>
+    <text x="294" y="134" text-anchor="middle" font-size="12.5" fill="#566F82">lighting and colour jitter</text>
+    <text x="294" y="152" text-anchor="middle" font-size="12.5" fill="#566F82">depth noise, camera jitter</text>
+    <text x="294" y="170" text-anchor="middle" font-size="12.5" fill="#566F82">real-photo background, table</text>
+    <text x="294" y="188" text-anchor="middle" font-size="12.5" fill="#566F82">colour off 30%, depth off 10%</text>
+
+    <!-- student -->
+    <rect x="428" y="86" width="196" height="128" rx="10" fill="#DCEBF7" stroke="#2B6FA3" stroke-width="2"/>
+    <text x="526" y="112" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Student (trained)</text>
+    <text x="526" y="134" text-anchor="middle" font-size="12.5" fill="#566F82">DINOv3 ViT-B/16</text>
+    <text x="526" y="152" text-anchor="middle" font-size="12.5" fill="#566F82">starts from DINOv3's weights</text>
+    <text x="526" y="170" text-anchor="middle" font-size="12.5" fill="#566F82">+ depth patch embedding,</text>
+    <text x="526" y="188" text-anchor="middle" font-size="12.5" fill="#566F82">starts at zero</text>
+
+    <!-- heads -->
+    <rect x="660" y="86" width="176" height="128" rx="10" fill="#DCEBF7" stroke="#2B6FA3" stroke-width="2"/>
+    <text x="748" y="112" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Small heads</text>
+    <text x="748" y="134" text-anchor="middle" font-size="12.5" fill="#566F82">predict each teacher's</text>
+    <text x="748" y="152" text-anchor="middle" font-size="12.5" fill="#566F82">patch features and</text>
+    <text x="748" y="170" text-anchor="middle" font-size="12.5" fill="#566F82">global feature</text>
+    <text x="748" y="188" text-anchor="middle" font-size="12.5" fill="#566F82">(dropped after training)</text>
+
+    <!-- teachers -->
+    <rect x="428" y="262" width="196" height="96" rx="10" fill="#F1F3F4" stroke="#8C9BA5" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="526" y="288" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Teachers (frozen)</text>
+    <text x="526" y="310" text-anchor="middle" font-size="12.5" fill="#566F82">DINOv2-S on colour</text>
+    <text x="526" y="328" text-anchor="middle" font-size="12.5" fill="#566F82">DeFM-S on depth</text>
+
+    <!-- loss -->
+    <rect x="660" y="262" width="176" height="96" rx="10" fill="#FFF4D6" stroke="#C99A2E" stroke-width="1.5"/>
+    <text x="748" y="288" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Match the teachers</text>
+    <text x="748" y="310" text-anchor="middle" font-size="12.5" fill="#566F82">cosine + smooth-L1</text>
+    <text x="748" y="328" text-anchor="middle" font-size="12.5" fill="#566F82">per patch, cosine on</text>
+    <text x="748" y="346" text-anchor="middle" font-size="12.5" fill="#566F82">the global feature</text>
+
+    <!-- arrows -->
+    <path d="M154 186 C175 186 176 150 194 150" fill="none" stroke="#566F82" stroke-width="1.8" marker-end="url(#ah)"/>
+    <path d="M154 226 C290 226 300 310 426 310" fill="none" stroke="#566F82" stroke-width="1.8" marker-end="url(#ah)"/>
+    <text x="250" y="302" text-anchor="middle" font-size="12.5" font-style="italic" fill="#566F82">same frame, clean</text>
+    <line x1="294" y1="60" x2="294" y2="84" stroke="#566F82" stroke-width="1.8" marker-end="url(#ah)"/>
+    <line x1="392" y1="150" x2="426" y2="150" stroke="#2B6FA3" stroke-width="2" marker-end="url(#ahb)"/>
+    <line x1="624" y1="150" x2="658" y2="150" stroke="#2B6FA3" stroke-width="2" marker-end="url(#ahb)"/>
+    <line x1="748" y1="214" x2="748" y2="260" stroke="#2B6FA3" stroke-width="2" marker-end="url(#ahb)"/>
+    <text x="756" y="242" font-size="12.5" fill="#2B6FA3">prediction</text>
+    <line x1="624" y1="310" x2="658" y2="310" stroke="#566F82" stroke-width="1.8" marker-end="url(#ah)"/>
+
+    <!-- backprop -->
+    <text x="160" y="396" font-size="12.5" fill="#566F82">Only the student and its heads are trained (blue). Reproducing</text>
+    <text x="160" y="414" font-size="12.5" fill="#566F82">the teachers' clean-frame features from a corrupted input teaches it to ignore the corruption.</text>
+  </g>
+</svg>
