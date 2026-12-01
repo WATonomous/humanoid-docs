@@ -1,6 +1,6 @@
 ---
 slug: building-pioneernet
-title: "Building PioneerNet: From 0% to 61% in Rooms the Robot Has Never Seen"
+title: "Building PioneerNet: Pioneer's Own Vision Encoder"
 authors: [allen]
 tags: [software, imitation-learning]
 ---
