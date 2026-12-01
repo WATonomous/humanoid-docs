@@ -24,6 +24,7 @@ PioneerNet is trained by **distillation**: it learns to reproduce the features o
 - **Teachers.** DINOv2-S gives the colour features and DeFM-S the depth features. Both teachers see the clean frame.
 - **Corrupted inputs.** The student sees a corrupted copy of the same frame: lighting and colour changes, depth-sensor noise, camera jitter, and the colour or depth image switched off entirely. Matching the teachers anyway teaches it to ignore those changes, and to lean on depth when colour fails.
 - **Real-photo backgrounds.** In 60% of samples, the background behind the robot is replaced with a real indoor photo with depth, from the TUM, NYU and SUN RGB-D datasets. The table gets a real photo texture half the time.
+- **Geometry head.** A small extra head also predicts the simulator's true peg, hole and gripper positions and the task phase from the student's features. This pushes the student to keep precise positions in its features. The head is dropped after training.
 
 The real backgrounds are what make it generalise. Without them, the same recipe succeeds in 1% of trials in new environments; with them, 61%.
 
