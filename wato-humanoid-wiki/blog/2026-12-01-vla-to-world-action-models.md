@@ -1,11 +1,11 @@
 ---
 slug: vla-to-world-action-models
-title: "From VLAs to World Action Models · A History of Robot Learning, Part 2"
+title: "From VLAs to World Action Models · A Brief History of Robot Learning, Part 2"
 authors: [wilson]
 tags: [software, imitation-learning]
 ---
 
-[Part 1](/blog/bc-to-vla) ended with π₀.5: a pretrained VLM plus a flow-matching action expert, trained by imitation. It left three open questions: how to get past the demonstrator, where more data comes from, and how to make the model understand physics, not just words. This post covers what came after, up to late 2026.
+[Part 1](/blog/bc-to-vla) ended with π₀.₅: a pretrained VLM plus a flow-matching action expert, trained by imitation. It left three open questions: how to get past the demonstrator, where more data comes from, and how to make the model understand physics, not just words. This post covers what came after, up to late 2026.
 
 {/* truncate */}
 
@@ -26,7 +26,7 @@ Five things happened:
 
 - Bolting a fresh action expert onto a VLM has a cost: its gradients flow into the backbone and erode what the VLM knew, and training is slow.
 - Physical Intelligence's fix: train the backbone on FAST action tokens and web data, and **stop the action expert's gradients** from reaching it.
-- The result keeps both sides: token-speed training and language following, flow-matching speed at run time. This is the recipe behind π₀.5.
+- The result keeps both sides: token-speed training and language following, flow-matching speed at run time. This is the recipe behind π₀.₅.
 
 ### Real-time chunking (June 2025)
 
