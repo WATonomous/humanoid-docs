@@ -22,7 +22,7 @@ Five things happened:
 ### Knowledge insulation (May 2025)
 
 ![Knowledge insulation. A 3B VLM backbone reads images, a prompt and the robot state, and is trained with an autoregressive loss to predict language and discrete action tokens. A 300M action expert is trained with a flow-matching loss to output continuous actions; a stop-gradient blocks its gradients from reaching the backbone](/img/humanoid/robot-learning/knowledge-insulation.png)
-*Figure 1: Knowledge insulation. The backbone learns from discrete tokens; the action expert's gradients are cut off from it. Figure from [Driess et al., 2025](https://arxiv.org/abs/2505.23705).*
+*Figure 1: Knowledge insulation. The backbone learns from discrete tokens. The action expert's gradients are cut off from it. Figure from [Driess et al., 2025](https://arxiv.org/abs/2505.23705).*
 
 - Bolting a fresh action expert onto a VLM has a cost: its gradients flow into the backbone and erode what the VLM knew, and training is slow.
 - Physical Intelligence's fix: train the backbone on FAST action tokens and web data, and **stop the action expert's gradients** from reaching it. The loss is the sum of Part 1's two: cross-entropy on tokens for the backbone, flow-matching MSE for the expert.
@@ -33,8 +33,8 @@ Five things happened:
 ![Real-time chunking. A timeline of actions. Inference for the next chunk starts while the current chunk is still running. Actions that will run during the inference delay are frozen with full guidance weight; the weight then decays over the following actions, which the new chunk is free to change](/img/humanoid/robot-learning/rtc-diagram.svg)
 *Figure 2: Real-time chunking. The next chunk is computed while the current one runs, keeping the actions that will execute in the meantime. Figure from [Black et al., 2025](https://arxiv.org/abs/2506.07339) (CC BY 4.0).*
 
-- A flow-matching VLA takes time to produce a chunk. Waiting for it means the robot pauses at every chunk boundary; not waiting means a jerk when the new chunk disagrees with the old one.
-- RTC starts the next chunk early. Actions that will run during inference are **frozen**; the rest is **inpainted** to join smoothly onto them.
+- A flow-matching VLA takes time to produce a chunk. Waiting for it means the robot pauses at every chunk boundary. Not waiting means a jerk when the new chunk disagrees with the old one.
+- RTC starts the next chunk early. Actions that will run during inference are **frozen**. The rest is **inpainted** to join smoothly onto them.
 - It works on any diffusion or flow policy at inference time, with no retraining, and stays smooth with over 300 ms of latency.
 
 ## Learning past imitation
@@ -71,7 +71,7 @@ Five things happened:
 - Two models. **Gemini Robotics-ER 1.5** is the planner: it reasons about the scene (points, trajectories, progress), can search the web, and hands steps to the VLA.
 - **Gemini Robotics 1.5** is the VLA, and it **thinks before acting**: it writes the next step and a motion description in text, then outputs actions.
 - **Motion Transfer** lets one checkpoint run ALOHA, a bi-arm Franka and the Apollo humanoid, with skills learned on one carrying to the others.
-- Closed. ER 1.5 is available through the Gemini API; the VLA is not.
+- Closed. ER 1.5 is available through the Gemini API. The VLA is not.
 
 ### π₀.₇: one model you can steer (April 2026)
 
@@ -98,7 +98,7 @@ Not every model kept π₀'s shape. Three changed the architecture itself.
 
 - **MolmoAct** (Ai2, August 2025, 7B) reasons in space, not text. Before any action it outputs **depth tokens** (a compressed depth map) and a **visual trace**: the planned gripper path, drawn as a few points on the image.
 - The trace is editable. Redraw it and the robot follows the new path, a way to steer the policy without words.
-- **MolmoAct2** (May 2026, 4B) keeps the idea but makes it optional. The base model acts directly; MolmoAct2-Think brings depth back and only recomputes the parts of the scene that changed. Actions now come from a flow-matching expert that reads **every layer** of the VLM, trained with knowledge insulation.
+- **MolmoAct2** (May 2026, 4B) keeps the idea but makes it optional. The base model acts directly. MolmoAct2-Think brings depth back and only recomputes the parts of the scene that changed. Actions now come from a flow-matching expert that reads **every layer** of the VLM, trained with knowledge insulation.
 - Latency fell from 6.7 s to 180 ms, and it scores 97.2% on LIBERO. Weights, code and data are all open, including 720 hours of bimanual data.
 
 ### X-VLA: one prompt per robot (October 2025)
@@ -122,7 +122,7 @@ Every model so far is built on a VLM, trained on images and text. It knows what 
 
 - **Why video:** it learns dynamics, and it can train on video with **no action labels**: internet video, human video, other robots.
 - **How they are trained:** one denoising loss, usually flow matching, over video latents and actions together. Video with no actions still trains the video part.
-- **How actions come out:** generate future frames and infer the actions from them; denoise video and actions together; or use video prediction only as a training signal.
+- **How actions come out:** generate future frames and infer the actions from them, denoise video and actions together, or use video prediction only as a training signal.
 - **The cost:** video models are big and slow. NVIDIA cites a 3 to 4× slowdown versus a VLA.
 
 The name took hold in 2026, with NVIDIA's DreamZero paper and a wave of papers with "WAM" in the title. The idea is older.
@@ -175,7 +175,7 @@ The name took hold in 2026, with NVIDIA's DreamZero paper and a wave of papers w
 
 The last surprise came from outside robotics. General frontier models, never trained as robot policies, started scoring on robot benchmarks. They are used in three ways:
 
-- **Direct control:** the model outputs end-effector poses from camera images. In [RoboCurve's](https://openai.robocurve.org/gpt-6-astra/) independent test on bimanual YAM arms, OpenAI's **GPT-6 Astra** (September 2026) put a block in a bowl 19 times out of 20, zero-shot; Claude Fable 5.1 managed 8.
+- **Direct control:** the model outputs end-effector poses from camera images. In [RoboCurve's](https://openai.robocurve.org/gpt-6-astra/) independent test on bimanual YAM arms, OpenAI's **GPT-6 Astra** (September 2026) put a block in a bowl 19 times out of 20, zero-shot. Claude Fable 5.1 managed 8.
 - **Writing code:** the model calls an arm API from code and checks the cameras. On Artificial Analysis's [AA-Robotics](https://artificialanalysis.ai/articles/aa-robotics) benchmark, GPT-6 Astra scored 69.4 and Claude Fable 5.1 46.3, at about 30 minutes per task against a human's 20 seconds.
 - **Supervising a VLA:** the model plans and checks, and a VLA moves the arm. This is Gemini Robotics-ER's role, now at version 2 (July 2026). NVIDIA's [Astranomy](https://research.nvidia.com/labs/srl/projects/astranomy/) tested all three modes with GPT-6 Astra on a simulated Franka: 66% direct, 75% as a coding agent, 67% supervising a VLA.
 
@@ -214,15 +214,15 @@ Anthropic's **Claude Fable 5.2** (November 2026) reports 64.9% on the RoboDojo s
 
 | Step | What was wrong before | What it added |
 | --- | --- | --- |
-| Knowledge insulation | The action expert erodes the VLM | Tokens train the backbone; stop-gradient |
+| Knowledge insulation | The action expert erodes the VLM | Tokens train the backbone, stop-gradient |
 | Real-time chunking | Pauses or jerks at chunk boundaries | Freeze what will run, inpaint the rest |
 | MolmoAct | Reasoning in text, not space | Depth tokens and an editable path |
 | X-VLA | One layer per robot type | One small learned prompt per robot |
 | VLA-Adapter | Big VLMs needed | A small VLM, read at every layer |
 | π\*₀.₆ | Capped by the demonstrator | Value function and advantage conditioning |
 | EgoScale | Robot data is scarce | Retargeted human hand video |
-| Gemini Robotics 1.5 | The VLA plans and acts at once | A separate planner; think before acting |
-| π₀.₇ | One instruction, clean data only | Rich prompts; learn from mixed-quality data |
+| Gemini Robotics 1.5 | The VLA plans and acts at once | A separate planner, think before acting |
+| π₀.₇ | One instruction, clean data only | Rich prompts, learn from mixed-quality data |
 | World action models | VLMs know words, not dynamics | A video backbone, trainable on action-free video |
 | Fast-WAM | WAMs are slow | Skip imagining at run time |
 | Frontier models | Robot models plan and recover poorly | General reasoning, used as policy, coder or supervisor |
