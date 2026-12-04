@@ -15,12 +15,12 @@
     <rect x="4" y="150" width="150" height="104" rx="10" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
     <text x="79" y="182" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Simulated frame</text>
     <text x="79" y="202" text-anchor="middle" font-size="12.5" fill="#566F82">colour + depth,</text>
-    <text x="79" y="219" text-anchor="middle" font-size="12.5" fill="#566F82">chest and wrist</text>
-    <text x="79" y="236" text-anchor="middle" font-size="12.5" fill="#566F82">cameras</text>
+    <text x="79" y="219" text-anchor="middle" font-size="12.5" fill="#566F82">peg, drawer and</text>
+    <text x="79" y="236" text-anchor="middle" font-size="12.5" fill="#566F82">zip-tie scenes</text>
 
     <!-- real photos -->
     <rect x="196" y="4" width="196" height="56" rx="10" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
-    <text x="294" y="28" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Real indoor photos</text>
+    <text x="294" y="28" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Real indoor frames</text>
     <text x="294" y="47" text-anchor="middle" font-size="12.5" fill="#566F82">TUM, NYU, SUN RGB-D</text>
 
     <!-- corruption -->
@@ -28,8 +28,8 @@
     <text x="294" y="112" text-anchor="middle" font-size="14.5" font-weight="600" fill="#12324A">Corrupt it</text>
     <text x="294" y="134" text-anchor="middle" font-size="12.5" fill="#566F82">lighting and colour jitter</text>
     <text x="294" y="152" text-anchor="middle" font-size="12.5" fill="#566F82">depth noise, camera jitter</text>
-    <text x="294" y="170" text-anchor="middle" font-size="12.5" fill="#566F82">real-photo background, table</text>
-    <text x="294" y="188" text-anchor="middle" font-size="12.5" fill="#566F82">colour off 30%, depth off 10%</text>
+    <text x="294" y="170" text-anchor="middle" font-size="12.5" fill="#566F82">real background, or a whole</text>
+    <text x="294" y="188" text-anchor="middle" font-size="12.5" fill="#566F82">real frame; colour/depth off</text>
 
     <!-- student -->
     <rect x="428" y="86" width="196" height="128" rx="10" fill="#DCEBF7" stroke="#2B6FA3" stroke-width="2"/>

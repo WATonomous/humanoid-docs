@@ -5,11 +5,11 @@ authors: [allen]
 tags: [software, imitation-learning]
 ---
 
-**Goal:** a vision encoder for our manipulation policies that keeps working when the scene changes: new lighting, shadows, clutter, or a room the robot has never been in. Off-the-shelf DINOv3, the encoder in [Pioneer-1](/software/pioneer-1), succeeds in 77% of peg insertions in the scene it was trained in and **0%** in four rooms it never saw. This post is how we got to [PioneerNet](/software/pioneernet), which gets 61% in those rooms, and the versions that didn't make it.
+**Goal:** a vision encoder for our manipulation policies that keeps working when the scene changes: new lighting, shadows, clutter, or a room the robot has never been in. Off-the-shelf DINOv3, the encoder in [Pioneer-1](/software/pioneer-1), succeeds in 77% of peg insertions in the scene it was trained in and **0%** in four rooms it never saw. This post is how we got to [PioneerNet](/software/pioneernet), which gets 68% in those rooms, and the versions that didn't make it.
 
 ![](/img/humanoid/pioneernet/pioneernet-vs-dinov3.mp4 "poster=/img/humanoid/pioneernet/pioneernet-vs-dinov3.jpg")
 
-*PioneerNet (left) and DINOv3 (right) in two rooms neither was trained in, on the same layout. PioneerNet succeeds in 61% of these trials on average, so it doesn't win every one.*
+*PioneerNet (left) and DINOv3 (right) in two rooms neither was trained in, on the same layout. PioneerNet succeeds in 68% of these trials on average, so it doesn't win every one.*
 
 {/* truncate */}
 
@@ -49,7 +49,7 @@ It was the best encoder in the training scene (85%), but it barely moved the uns
 
 The change that worked was to stop inventing clutter and use real rooms. In 60% of distillation samples, the background behind the robot is replaced with a real indoor photo with depth, one of 8,000 frames from the TUM, NYU and SUN RGB-D datasets, and half the time the table gets a real photo texture. The teachers still see the clean frame.
 
-We tested this on a version without PioneerNet-B's additions, called B2a: back to small DINOv2-S and DeFM-S teachers, no synthetic boxes, no extra scenes. B2a alone scored 0.5% in the unseen rooms. Adding the real photos to it, and nothing else, gave **61%**. That is PioneerNet.
+We tested this on a version without PioneerNet-B's additions, called B2a: back to small DINOv2-S and DeFM-S teachers, no synthetic boxes, no extra scenes. B2a alone scored 0.5% in the unseen rooms. Adding the real photos to it, and nothing else, gave **61%**. That became our first release, **v13**.
 
 ### All the encoders side by side
 
@@ -59,7 +59,7 @@ The encoders in the table, in the order we built them:
 - **v5 (ResNet-18):** our first working encoder. A small 12M-parameter network that sees colour and depth, distilled from DINOv2-S and DeFM-S.
 - **PioneerNet-B:** the scaled-up attempt from Step 2. A DINOv3 ViT-B/16 with depth, large DINOv3-L and DeFM-L teachers, and synthetic boxes and panels.
 - **B2a:** the same ViT-B/16 student with small DINOv2-S and DeFM-S teachers, and no scene corruption at all. It's the baseline for the real-photo test.
-- **PioneerNet:** B2a plus the real indoor photos. This is the one we adopted.
+- **v13:** B2a plus the real indoor photos, our first release.
 
 Each column is the policy's success rate, as a percentage of trials, in one test condition:
 
@@ -74,30 +74,49 @@ Each column is the policy's success rate, as a percentage of trials, in one test
 | v5 (ResNet-18) | 81% | 61% | 13% | 0% |
 | PioneerNet-B | 85% | 66% | 13% | 10% |
 | B2a | 90% | 84% | 36% | 0.5% |
-| **PioneerNet** | 87% | 83% | **75%** | **61%** |
+| **v13** | 87% | 83% | **75%** | **61%** |
 
-DINOv3, v5, PioneerNet-B and PioneerNet are averaged over 3 policy seeds; B2a is a single run.
+DINOv3, v5, PioneerNet-B and v13 are averaged over 3 policy seeds; B2a is a single run.
 
 ## What didn't help
 
 Two follow-ups tried to combine the real photos with PioneerNet-B's ideas. Both are single runs.
 
-- **v14: PioneerNet-B's recipe plus real photos** (large teachers, synthetic boxes, extra scenes): 41% in the unseen rooms and 52% under new lighting, both worse than PioneerNet.
-- **v15: PioneerNet plus PioneerNet-B's synthetic boxes and extra scenes:** 27% in the unseen rooms. Adding the boxes on top of the real photos made it worse almost everywhere.
+- **v14: PioneerNet-B's recipe plus real photos** (large teachers, synthetic boxes, extra scenes): 41% in the unseen rooms and 52% under new lighting, both worse than v13.
+- **v15: v13 plus PioneerNet-B's synthetic boxes and extra scenes:** 27% in the unseen rooms. Adding the boxes on top of the real photos made it worse almost everywhere.
 
 v15 is the clean comparison: the synthetic boxes hurt even with the real photos present. v14 also changes the teachers, so it doesn't show on its own whether the large teachers helped or hurt, only that the combination lost to the small-teacher recipe.
 
 ## Where PioneerNet-B still wins
 
-PioneerNet isn't better at everything. PioneerNet-B is ahead with a wet camera lens, a changed background and recoloured objects.
+v13 isn't better at everything. PioneerNet-B is ahead with a wet camera lens, a changed background and recoloured objects.
 
-| Condition | PioneerNet-B | PioneerNet | DINOv3 |
+| Condition | PioneerNet-B | v13 | DINOv3 |
 | --- | ---: | ---: | ---: |
 | Wet camera lens | **65%** | 39% | 9% |
 | Changed background | **44%** | 30% | 1% |
 | Recoloured objects | **74%** | 68% | 1% |
 
-We chose PioneerNet because the unseen rooms are what the real robot will face, and there the gap is 61% against 10%.
+We chose v13 because the unseen rooms are what the real robot will face, and there the gap is 61% against 10%.
+
+## Step 4: one encoder for three tasks (v16 to v18)
+
+v13 was distilled on peg insertion only. On drawer stow, a task it never saw, it kept working when the scene changed, but it reached only 18% in the clean scene, against DINOv3's 50%. So we distilled on all three of our tasks (peg insertion, drawer stow and zip tie), and replaced a quarter of every training batch with a whole real indoor RGB-D frame that gets only the lighting, colour and sensor corruptions. Those frames keep the encoder matching its teachers on real scenes, not just on our simulator.
+
+- **v16** also swapped the colour teacher for DINOv3 ViT-B itself. Drawer stow improved, but peg insertion lost precision: the robot grasped and lined up the peg, then missed the insertion, and unseen rooms dropped to 37%.
+- **v17** went back to v13's DINOv2-S and DeFM-S teachers. Better (44% in unseen rooms), but still short of v13: three tasks plus real frames in the same 20,000 training steps spread the training too thin.
+- **v18** is v17 trained twice as long, 40,000 steps. This is the current PioneerNet.
+
+| Test | DINOv3 | v13 | v16 | v17 | **v18** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Peg, clean | 77% | **87%** | 74% | 80% | 84% |
+| Peg, unseen rooms | 0% | 61% | 37% | 44% | **68%** |
+| Drawer, clean | 50% | 18% | 32% | 42% | **54%** |
+| Drawer, new lighting | 0% | 42% | 43% | 23% | **50%** |
+
+DINOv3, v13 and v18 are averaged over 3 policy seeds; v16 and v17 are single runs. Drawer stow is part of v16 to v18's distillation, so for them it measures a task they were distilled on.
+
+v18 ties v13 on peg insertion in the clean scene and beats it in the unseen rooms, more consistently too (66 to 71% across runs, against v13's 51 to 74%). On drawer stow it matches DINOv3 in the clean scene and keeps working under every change: new lighting, recoloured objects, fog and glare, where DINOv3 completes the task in none of its runs. It also closed most of PioneerNet-B's leads below (wet lens 53%, changed background 40%, recoloured objects 73%). Its weak spot is hard shadows: 59% on peg insertion, against v13's 75%.
 
 ## Takeaways
 
@@ -105,9 +124,10 @@ We chose PioneerNet because the unseen rooms are what the real robot will face, 
 - **Bigger wasn't automatically better.** The final encoder uses small DINOv2-S and DeFM-S teachers.
 - **Depth carries a lot of the robustness.** Every RGB-D encoder held up under new lighting; DINOv3, which sees colour only, fell to 0%.
 - **Test in scenes nobody trained on.** PioneerNet-B looked like our best encoder until we tried it in a kitchen.
+- **Distil on every task you care about, and give it the steps.** One task didn't transfer well to another; three tasks worked, once training was long enough to cover them.
 
 ## Next
 
-A teammate has already swapped PioneerNet into [Pioneer-1](/software/pioneer-1), our manipulation policy, in place of its stock DINOv3 encoder, and trained it on two other tasks: cube pick-and-place and drawer stow. With PioneerNet it learned faster and finished more drawer-stow tasks (60% vs 38%); the numbers are on the [PioneerNet page](/software/pioneernet). We're now running the same robustness tests on drawer stow, a task PioneerNet never saw in training, and the plan is to make PioneerNet Pioneer-1's default vision encoder.
+A teammate has already swapped v13 into [Pioneer-1](/software/pioneer-1), our manipulation policy, in place of its stock DINOv3 encoder, and trained it on two other tasks: cube pick-and-place and drawer stow. With v13 it learned faster and finished more drawer-stow tasks (60% vs 38%); the numbers are on the [PioneerNet page](/software/pioneernet). Next, v18 goes into Pioneer-1 the same way, and then onto the real robot, where none of this has been tested yet.
 
 **Links:** [PioneerNet docs](/software/pioneernet) · [Weights on Hugging Face](https://huggingface.co/spiffy106/pioneernet) · [Code](https://github.com/WATonomous/pioneer_humanoid/pull/624)
