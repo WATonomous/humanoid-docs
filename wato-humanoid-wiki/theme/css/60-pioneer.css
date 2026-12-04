@@ -3,7 +3,7 @@
 .pioneer-bg {
   --ascii-color: #111111;
   --ascii-glow: rgba(0, 0, 0, 0.25);
-  --ascii-opacity: 0.22;
+  --ascii-opacity: 0.14;
   position: fixed;
   right: 0;
   top: var(--navbar-h);
@@ -15,7 +15,7 @@
   transition: opacity 1.2s ease;
 }
 .pioneer-bg.ready { opacity: 1; }
-[data-theme='dark'] .pioneer-bg { --ascii-color: #f2f2f2; --ascii-glow: rgba(255, 255, 255, 0.5); --ascii-opacity: 0.22; }
+[data-theme='dark'] .pioneer-bg { --ascii-color: #f2f2f2; --ascii-glow: rgba(255, 255, 255, 0.5); --ascii-opacity: 0.14; }
 .has-pioneer-bg .layout { position: relative; z-index: 1; }
 
 

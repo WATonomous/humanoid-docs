@@ -372,7 +372,7 @@ export function blogListPage(ctx, {posts, route = '/blog', title, description, h
 export function blogPostPage(ctx, {post}) {
   const main = `<article class="post">
   <header>
-    <h1 class="post-title">${esc(post.title)}</h1>
+    <h1 class="post-title">${post.title.split(' · ').map((t, i) => i ? `<span class="post-series">${esc(t)}</span>` : esc(t)).join('')}</h1>
     ${postMeta(post)}
   </header>
   ${tocHtml(post.rendered.toc, {mobile: true})}
