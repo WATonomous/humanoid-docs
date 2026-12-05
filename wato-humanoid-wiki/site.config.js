@@ -11,7 +11,7 @@ export default {
   url: 'https://watonomous.github.io',
   baseUrl: '/humanoid-docs/',
   favicon: 'img/favicon.ico',
-  socialImage: 'img/humanoid/humanoid-hero.png',
+  socialImage: 'img/humanoid/pioneer-social-card.jpg',
   editUrl: 'https://github.com/WATonomous/humanoid-docs/tree/main/wato-humanoid-wiki/',
 
   keywords:
