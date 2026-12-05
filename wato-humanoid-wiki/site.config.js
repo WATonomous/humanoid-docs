@@ -35,7 +35,7 @@ export default {
   },
 
   navbar: {
-    title: 'WATonomous Humanoid',
+    title: 'Pioneer Humanoid',
     left: [
       {label: 'Docs', to: '/', activeFor: 'docs'},
       {label: 'Blog', to: '/blog', activeFor: 'blog'},
