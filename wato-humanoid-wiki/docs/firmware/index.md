@@ -1,7 +1,7 @@
 ---
 id: index
 title: Firmware
-description: Firmware and motor control interfacing via CAN bus for the WATonomous Humanoid robot.
+description: Firmware and motor control interfacing via CAN bus for the Pioneer Humanoid robot.
 ---
 
 # Firmware

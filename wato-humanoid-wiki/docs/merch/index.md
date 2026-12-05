@@ -1,7 +1,7 @@
 ---
 id: index
 title: Merch
-description: Upcoming WATonomous Humanoid merch, a team hoodie and a Pioneer plushie.
+description: Upcoming Pioneer Humanoid merch, a team hoodie and a Pioneer plushie.
 ---
 
 # Merch

@@ -1,14 +1,14 @@
 ---
 id: index
 title: Project Links
-description: Links for the WATonomous Humanoid team, the University of Waterloo humanoid robotics team.
+description: Links for the Pioneer Humanoid team, the University of Waterloo humanoid robotics team.
 ---
 
 # Project Links
 
 ## Main Repository
 
-- **[WATonomous Humanoid GitHub Repository](https://github.com/WATonomous/pioneer_humanoid)** - Main codebase including autonomy (ROS2), embedded firmware, and simulation
+- **[Pioneer Humanoid GitHub Repository](https://github.com/WATonomous/pioneer_humanoid)** - Main codebase including autonomy (ROS2), embedded firmware, and simulation
 
 ## Related Resources
 

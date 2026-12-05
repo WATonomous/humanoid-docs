@@ -1,12 +1,12 @@
 ---
 id: index
 title: Gallery
-description: Progress photos and media from the WATonomous Humanoid project.
+description: Progress photos and media from the Pioneer Humanoid project.
 ---
 
 # Gallery
 
-Progress photos documenting the development of the WATonomous Humanoid robot.
+Progress photos documenting the development of the Pioneer Humanoid robot.
 
 :::gallery
 ![First hand prototype with forearm, top view](/img/humanoid/hand-v1-prototype-forearm.jpg)

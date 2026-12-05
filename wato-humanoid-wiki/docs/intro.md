@@ -1,8 +1,8 @@
 ---
 id: intro
-title: "Pioneer Humanoid – Canada's First Undergrad Humanoid | WATonomous"
+title: "Pioneer Humanoid – Canada's First Undergrad Humanoid"
 sidebar_label: "Pioneer - Canada's First Undergrad Humanoid Robot"
-description: WATonomous Humanoid is the University of Waterloo humanoid robotics team, building UWaterloo's first humanoid robot — covering mechanical, electrical, firmware, and ML/software.
+description: Pioneer Humanoid is the University of Waterloo humanoid robotics team, building UWaterloo's first humanoid robot — covering mechanical, electrical, firmware, and ML/software.
 slug: /
 sidebar_position: 1
 hero: ringfield
@@ -22,7 +22,7 @@ Our humanoid robot will feature 2 arms + 2 legs and we are also developing a 22 
 
 ![Pioneer whole-body humanoid render, side view](/img/humanoid/pioneer-whole-body-side.png)
 
-![WATonomous Humanoid dual-arm robot](/img/humanoid/dual-arm-sim-render.png)
+![Pioneer Humanoid dual-arm robot](/img/humanoid/dual-arm-sim-render.png)
 
 :::gallery 2
 ![Arm prototype extended, angled view](/img/humanoid/arm-prototype-extended-2.jpg)
@@ -44,7 +44,7 @@ Our humanoid robot will feature 2 arms + 2 legs and we are also developing a 22 
 
 ## Sponsors
 
-We'd like to thank [CubeMars](https://www.cubemars.com/) for their generous support of the WATonomous Humanoid project.
+We'd like to thank [CubeMars](https://www.cubemars.com/) for their generous support of the Pioneer Humanoid project.
 
 [![CubeMars logo](/img/humanoid/cubemars-logo.jpg)](https://www.cubemars.com/)
 

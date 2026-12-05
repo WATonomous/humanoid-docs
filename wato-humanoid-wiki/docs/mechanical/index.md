@@ -1,7 +1,7 @@
 ---
 id: index
 title: Mechanical
-description: Mechanical design documentation for the WATonomous Humanoid robot.
+description: Mechanical design documentation for the Pioneer Humanoid robot.
 ---
 
 # Mechanical

@@ -1,7 +1,7 @@
 ---
 id: index
 title: Software & ML
-description: Software and machine learning documentation for the WATonomous Humanoid.
+description: Software and machine learning documentation for the Pioneer Humanoid.
 ---
 
 # Software & Machine Learning
