@@ -14,6 +14,8 @@ We are a team of undergraduate student from UWaterloo building a 160 cm humanoid
 
 Our humanoid robot will feature 2 arms + 2 legs and we are also developing a 22 DOF humanoid hand that can be modularly switchable with the arm gripper.
 
+![Pioneer full-body humanoid hanging from its gantry in the lab, front view](/img/humanoid/pioneer-full-body-lab-front.jpg)
+
 ![Pioneer robot arm on its stand outside Waterloo Engineering](/img/humanoid/pioneer-arm-outdoor.jpg)
 
 ![Pioneer whole-body humanoid render, front three-quarter view](/img/humanoid/pioneer-whole-body-front.png)
