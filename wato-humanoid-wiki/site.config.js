@@ -2,46 +2,45 @@
 // the build engine is in scripts/, the look & feel in theme/.
 
 const description =
-  "WATonomous Humanoid is the University of Waterloo humanoid robotics team, building UWaterloo's first humanoid robot.";
+  "Pioneer Humanoid is the University of Waterloo humanoid robotics team, building UWaterloo's first humanoid robot.";
 
 export default {
-  title: 'WATonomous Humanoid Team',
+  title: 'Pioneer Humanoid Team',
   tagline: "University of Waterloo humanoid robotics team building UWaterloo's first humanoid robot",
   description,
   url: 'https://watonomous.github.io',
   baseUrl: '/humanoid-docs/',
   favicon: 'img/favicon.ico',
-  socialImage: 'img/humanoid/humanoid-hero.png',
+  socialImage: 'img/humanoid/pioneer-social-card.jpg',
   editUrl: 'https://github.com/WATonomous/humanoid-docs/tree/main/wato-humanoid-wiki/',
 
   keywords:
-    'Waterloo humanoid team, WATonomous Humanoid, University of Waterloo humanoid robotics team, UWaterloo humanoid robot, WATonomous, humanoid robot, robotics, mechanical design, electrical, firmware, CAN bus, software, machine learning, reinforcement learning',
+    'Pioneer Humanoid, Pioneer humanoid robot, Waterloo humanoid team, WATonomous Humanoid, University of Waterloo humanoid robotics team, UWaterloo humanoid robot, WATonomous, humanoid robot, robotics, mechanical design, electrical, firmware, CAN bus, software, machine learning, reinforcement learning',
 
   googleSiteVerification: 'ug8dh1X6_RGRTeacLz7fq6jFBaTvudsj6YVb1-V_Pgc',
 
   jsonLd: {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'WATonomous Humanoid Team',
+    name: 'Pioneer Humanoid Team',
     alternateName: ['Waterloo Humanoid Team', 'UWaterloo Humanoid Robotics Team'],
     url: 'https://watonomous.github.io/humanoid-docs/',
     description,
     publisher: {
       '@type': 'Organization',
       name: 'WATonomous',
-      alternateName: 'WATonomous Humanoid Team',
+      alternateName: 'Pioneer Humanoid Team',
       url: 'https://www.watonomous.ca/',
     },
   },
 
   navbar: {
-    title: 'WATonomous Humanoid',
+    title: 'Pioneer Humanoid',
     left: [
       {label: 'Docs', to: '/', activeFor: 'docs'},
       {label: 'Blog', to: '/blog', activeFor: 'blog'},
     ],
     right: [
-      {label: 'WATonomous', href: 'https://www.watonomous.ca/'},
       {label: 'GitHub', href: 'https://github.com/WATonomous/pioneer_humanoid'},
     ],
   },
@@ -79,7 +78,7 @@ export default {
   blog: {
     title: 'Blog',
     description: 'Blog',
-    feedTitle: 'WATonomous Humanoid Team Blog',
+    feedTitle: 'Pioneer Humanoid Team Blog',
     wordsPerMinute: 200,
   },
 
