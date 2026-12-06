@@ -2,12 +2,13 @@
 id: locomotion
 title: Locomotion
 description: Reinforcement learning locomotion for Pioneer in Isaac Lab. Walking, running and stairs, checked in MuJoCo.
-sidebar_position: 4
+slug: /software/locomotion
+sidebar_position: 1
 ---
 
 # Locomotion
 
-Pioneer learns to walk with reinforcement learning (PPO) in Isaac Lab. The policy gets a velocity command (forward, sideways, turn) and outputs targets for the 12 leg joints.
+Pioneer learns to walk with reinforcement learning (PPO) in Isaac Lab. The training setup it shares with the other RL tasks is on [Reinforcement Learning](/software/reinforcement-learning). The policy gets a velocity command (forward, sideways, turn) and outputs targets for the 12 leg joints.
 
 :::gallery
 ![](/img/humanoid/videos/locomotion-walking.mp4)

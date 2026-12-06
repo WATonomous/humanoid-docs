@@ -2,6 +2,7 @@
 id: cloth-folding
 title: Cloth Folding
 description: One Pioneer-1 policy that folds both pants and t-shirts in simulation, picking the task from the prompt.
+slug: /software/cloth-folding
 sidebar_position: 2.8
 ---
 

@@ -2,6 +2,7 @@
 id: geometric-fabrics
 title: Geometric Fabrics PCA
 description: Geometric fabrics with a PCA hand synergy space.
+slug: /software/geometric-fabrics
 sidebar_position: 5
 ---
 

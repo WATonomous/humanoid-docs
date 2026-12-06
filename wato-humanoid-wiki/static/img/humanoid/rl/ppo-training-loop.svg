@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 300" width="878" height="300"><rect x="0.5" y="0.5" width="877" height="299" rx="10" fill="#FFFFFF" stroke="#E3E7EC"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#8A94A3"/></marker><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="#BBA6EA"/></pattern></defs><g font-family="Inter, 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+<rect x="40" y="36" width="180" height="76" rx="8" fill="#F2EDFC" stroke="#BBA6EA"/>
+<text x="130" y="68" font-size="14" font-weight="600" fill="#1F2933">Actor</text>
+<text x="130" y="90" font-size="12" fill="#5B6675">picks actions</text>
+<rect x="349" y="30" width="180" height="88" rx="8" fill="#F3F4F6" stroke="#C5CBD3"/>
+<rect x="361" y="40" width="156" height="28" fill="url(#dots)"/>
+<text x="439" y="88" font-size="14" font-weight="600" fill="#1F2933">Simulator</text>
+<text x="439" y="107" font-size="12" fill="#5B6675">thousands of robots</text>
+<rect x="658" y="36" width="180" height="76" rx="8" fill="#F3F4F6" stroke="#C5CBD3"/>
+<text x="748" y="68" font-size="14" font-weight="600" fill="#1F2933">Rollouts</text>
+<text x="748" y="90" font-size="12" fill="#5B6675">24 steps each</text>
+<rect x="658" y="188" width="180" height="76" rx="8" fill="#F2EDFC" stroke="#BBA6EA"/>
+<text x="748" y="220" font-size="14" font-weight="600" fill="#1F2933">Critic</text>
+<text x="748" y="242" font-size="12" fill="#5B6675">better or worse than expected?</text>
+<rect x="40" y="188" width="180" height="76" rx="8" fill="#FFFFFF" stroke="#7A55C8" stroke-width="1.5"/>
+<text x="130" y="220" font-size="14" font-weight="600" fill="#1F2933">Clipped update</text>
+<text x="130" y="242" font-size="12" fill="#5B6675">small step, ±20% max</text>
+<line x1="222" y1="74" x2="347" y2="74" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="284" y="66" font-size="12" fill="#5B6675">action</text>
+<line x1="531" y1="74" x2="656" y2="74" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="593" y="66" font-size="12" fill="#5B6675">state, reward</text>
+<line x1="748" y1="114" x2="748" y2="186" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="656" y1="226" x2="222" y2="226" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="439" y="218" font-size="12" fill="#5B6675">advantage A</text>
+<line x1="130" y1="186" x2="130" y2="114" stroke="#7A55C8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="439" y="156" font-size="12" fill="#5B3FA8">repeat a few thousand times</text>
+</g></svg>

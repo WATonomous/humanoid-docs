@@ -2,6 +2,7 @@
 id: pioneer-1
 title: Pioneer-1 Manipulation
 description: Pioneer-1, our language-conditioned flow-matching policy. It picks the object named in the prompt and puts it in the bowl, and replans with real-time chunking.
+slug: /software/pioneer-1
 sidebar_position: 2.7
 ---
 
