@@ -1,0 +1,8 @@
+{
+  "label": "Reinforcement Learning",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "software/reinforcement-learning/index"
+  }
+}

@@ -2,7 +2,8 @@
 id: badminton
 title: Badminton
 description: Tracking a real shuttlecock on court, and returning serves with the bimanual arm in simulation.
-sidebar_position: 4.2
+slug: /software/badminton
+sidebar_position: 3
 ---
 
 # Badminton

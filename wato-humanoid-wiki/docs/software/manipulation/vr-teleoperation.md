@@ -2,6 +2,7 @@
 id: vr-teleoperation
 title: VR Teleoperation
 description: Driving Pioneer's bimanual arms in simulation with Meta Quest controllers, and recording the takes as training data.
+slug: /software/vr-teleoperation
 sidebar_position: 2
 ---
 

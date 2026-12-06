@@ -1,19 +1,17 @@
 ---
-id: reinforcement-learning
-title: Reinforcement Learning
-description: In-hand manipulation RL and parallel manipulation task environments.
-sidebar_position: 3
+id: in-hand-manipulation
+title: In-Hand Manipulation
+description: RL policy that reorients a cube in the palm of the 16 DOF Wato hand.
+sidebar_position: 2
 ---
 
-# Reinforcement Learning
-
-## In-Hand Manipulation RL Task
+# In-Hand Manipulation
 
 ![](/img/humanoid/videos/inhand-rl-cube.mp4)
 
 Reinforcement learning-based in-hand cube reorientation task for the 16 DOF Wato hand in Isaac Lab. The policy learns to reorient a DexCube held in the palm toward commanded goal orientations using PPO (Proximal Policy Optimization).
 
-### Task Setup
+## Task Setup
 
 | Parameter | Value |
 | --- | --- |
@@ -26,7 +24,7 @@ Reinforcement learning-based in-hand cube reorientation task for the 16 DOF Wato
 | Simulation frequency | 120 Hz |
 | Action decimation | 4 |
 
-### Reward Structure
+## Reward Structure
 
 The reward function combines task objectives with regularization penalties:
 
@@ -43,7 +41,7 @@ The reward function combines task objectives with regularization penalties:
 | | Joint velocity L2 | $-1 \times 10^{-4}$ | Penalize high joint speeds |
 | | Action L2 | $-1 \times 10^{-4}$ | Penalize large action magnitudes |
 
-### Termination Conditions
+## Termination Conditions
 
 | Condition | Threshold |
 | --- | --- |
@@ -52,7 +50,7 @@ The reward function combines task objectives with regularization penalties:
 | Object out of reach | Cube drifts > 0.3 m from robot root |
 | Orientation stagnation | Error stays > 0.5 rad for 150 consecutive steps |
 
-### Training Details
+## Training Details
 
 - **Algorithm**: PPO with GAE (Generalized Advantage Estimation)
 - **Gamma**: 0.998
@@ -63,14 +61,8 @@ The reward function combines task objectives with regularization penalties:
 
 The task is implemented in Isaac Lab and adapted from their in-hand manipulation examples. Checkpoints are saved to `logs/rsl_rl/wato_hand_cube/`.
 
-## Additional RL Demonstrations
+## More Demos
 
 ![](https://github.com/user-attachments/assets/1d998015-7e5d-4d95-a16e-5a038e604794 "video")
 
 ![](https://github.com/user-attachments/assets/80bf81cc-a531-469d-bf8f-33957ce153b9 "video")
-
-## Manipulation Task Setup
-
-Parallelized manipulation task environments for RL training.
-
-![Manipulation task setup, parallel environments](/img/humanoid/manipulation-task-setup.png "width=700")
