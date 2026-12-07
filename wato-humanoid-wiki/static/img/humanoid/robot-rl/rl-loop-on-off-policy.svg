@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 340" width="878" height="340"><rect x="0.5" y="0.5" width="877" height="339" rx="10" fill="#FFFFFF" stroke="#E3E7EC"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#8A94A3"/></marker></defs><g font-family="Inter, 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect x="174" y="28" width="210" height="72" rx="8" fill="#F2EDFC" stroke="#BBA6EA"/>
+<text x="279" y="58" font-size="13" font-weight="600" fill="#1F2933" text-anchor="middle">Agent (policy)</text>
+<text x="279" y="80" font-size="11" fill="#5B6675" text-anchor="middle">a robot's controller, a network</text>
+<rect x="494" y="28" width="210" height="72" rx="8" fill="#F3F4F6" stroke="#C5CBD3"/>
+<text x="599" y="58" font-size="13" font-weight="600" fill="#1F2933" text-anchor="middle">Environment</text>
+<text x="599" y="80" font-size="11" fill="#5B6675" text-anchor="middle">the simulator or the real world</text>
+<line x1="386" y1="48" x2="492" y2="48" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="439" y="40" font-size="11" fill="#5B6675" text-anchor="middle">action a</text>
+<line x1="492" y1="84" x2="386" y2="84" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="439" y="100" font-size="11" fill="#5B6675" text-anchor="middle">state s, reward r</text>
+<text x="439" y="138" font-size="11" fill="#5B6675" text-anchor="middle">The experience (s, a, r, s′) trains the policy in one of two ways</text>
+<path d="M330 146 L230 186" fill="none" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M548 146 L648 186" fill="none" stroke="#8A94A3" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="192" width="405" height="120" rx="8" fill="#F2EDFC" stroke="#BBA6EA"/>
+<text x="40" y="218" font-size="13" font-weight="600" fill="#1F2933">On-policy: TRPO, PPO</text>
+<text x="40" y="242" font-size="11" fill="#5B6675">Collect a batch with the current policy</text>
+<text x="40" y="260" font-size="11" fill="#5B6675">Update on it, then throw it away</text>
+<text x="40" y="278" font-size="11" fill="#5B6675">Stable, but needs lots of fresh data</text>
+<text x="40" y="296" font-size="11" fill="#5B3FA8">Fits cheap, massively parallel simulation</text>
+<rect x="449" y="192" width="405" height="120" rx="8" fill="#F3F4F6" stroke="#C5CBD3"/>
+<text x="465" y="218" font-size="13" font-weight="600" fill="#1F2933">Off-policy: DQN, SAC</text>
+<text x="465" y="242" font-size="11" fill="#5B6675">Store every step in a replay buffer</text>
+<text x="465" y="260" font-size="11" fill="#5B6675">Train on old data, from any earlier policy</text>
+<text x="465" y="278" font-size="11" fill="#5B6675">Fewer samples, but harder to keep stable</text>
+<text x="465" y="296" font-size="11" fill="#5B3FA8">Fits slow, expensive real-robot data</text>
+</g></svg>
