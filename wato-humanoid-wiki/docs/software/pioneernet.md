@@ -27,11 +27,33 @@ PioneerNet is trained by **distillation**: it learns to reproduce the features o
 - **Three tasks, plus real scenes.** The simulated frames come from three tasks: peg insertion, drawer stow and zip tie. A quarter of every training batch is a whole real indoor RGB-D frame instead, which gets only the lighting, colour and sensor corruptions, so the student also learns to match the teachers on real scenes.
 - **Geometry head.** A small extra head also predicts the simulator's true peg, hole and gripper positions and the task phase from the student's features. This pushes the student to keep precise positions in its features. The head is dropped after training.
 
+**Training data.** Each simulated frame has a chest-camera and a wrist-camera image.
+
+| Source | Frames |
+| --- | ---: |
+| Peg insertion (sim, 144 layouts) | 28,020 |
+| Drawer stow (sim, 133 layouts) | 15,229 |
+| Zip tie (sim, 160 layouts) | 8,530 |
+| TUM RGB-D (real) | 1,829 |
+| NYU Depth v2 (real) | 4,302 |
+| SUN RGB-D (real) | 1,869 |
+
+Peg insertion's layouts are recorded twice, clean and with the cameras slightly moved. The real frames are offices, desks, kitchens, living rooms and bedrooms; the 8,000 are drawn in proportion from the 44,245 we converted, and used both as swapped-in backgrounds and as whole training frames.
+
 The real backgrounds are what make it generalise: without them, an earlier single-task version succeeded in 1% of trials in unseen rooms, and with them in 61%. Adding the other two tasks and the whole real frames, and training twice as long (40,000 steps), took that to 68% and made it work on drawer stow as well.
 
 ## Results in simulation
 
-Two bimanual tasks on the 8-DoF arms. Every encoder is frozen under the same policy, and each number is the success rate averaged over 3 training seeds. "Unseen rooms" averages four environments that no encoder or policy was trained in: a room, a warehouse, an outdoor scene and a kitchen. DINOv3 is the off-the-shelf ViT-B/16 that PioneerNet starts from.
+Two bimanual tasks on the 8-DoF arms. Every encoder is frozen under the same policy, and each number is the success rate averaged over 3 training seeds. Test layouts are never used in training (the demos use other layouts). "Unseen rooms" averages four environments that no encoder or policy was trained in: a room, a warehouse, an outdoor scene and a kitchen. They are simulated scenes, separate from the real photos used in training. DINOv3 is the off-the-shelf ViT-B/16 that PioneerNet starts from.
+
+| Trials per encoder | Peg | Drawer |
+| --- | ---: | ---: |
+| Clean scene | 300 | 150 |
+| Each changed condition | 150 | 90 |
+| Each unseen room | 150 | 90 |
+| All four unseen rooms | 600 | 360 |
+
+That is 100 (peg) or 50 (drawer) clean episodes and 50 or 30 per condition, for each of the 3 runs.
 
 ![Test conditions seen by the chest camera: clean, hard shadows, clutter, sun glare, and four unseen rooms](/img/humanoid/pioneernet/pioneernet-test-scenes.jpg)
 

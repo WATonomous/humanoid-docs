@@ -20,7 +20,7 @@ Every encoder is judged the same way: freeze it, train the same policy on top of
 - **Task:** bimanual peg insertion on the 8-DoF arms, in MuJoCo.
 - **Cameras:** a chest RGB-D camera and a wrist camera, at 256×320.
 - **Policy:** an ACT-style transformer (512 wide, 4 encoder + 7 decoder layers) that learns by imitating 144 scripted demonstrations, trained for 30,000 steps. From the encoder's features and the joint angles it predicts the next 0.8 s of arm motion. Every encoder gets exactly this policy, data and training.
-- **Evaluation:** 100 episodes in the training scene and 50 per changed condition, on layouts never used in training.
+- **Evaluation:** 100 episodes in the training scene and 50 per changed condition or unseen room, on layouts never used in training, repeated for 3 policy runs. That is 600 unseen-room trials per encoder on peg insertion (and 360 on drawer stow, at 30 episodes per condition).
 - **Unseen rooms:** a living room, a warehouse, an outdoor scene and a kitchen that no encoder or policy ever trained in.
 
 ![Test conditions seen by the chest camera: clean, hard shadows, clutter, sun glare, and four unseen rooms](/img/humanoid/pioneernet/pioneernet-test-scenes.jpg)
@@ -47,7 +47,7 @@ It was the best encoder in the training scene (85%), but it barely moved the uns
 
 ## Step 3: real indoor photos
 
-The change that worked was to stop inventing clutter and use real rooms. In 60% of distillation samples, the background behind the robot is replaced with a real indoor photo with depth, one of 8,000 frames from the TUM, NYU and SUN RGB-D datasets, and half the time the table gets a real photo texture. The teachers still see the clean frame.
+The change that worked was to stop inventing clutter and use real rooms. In 60% of distillation samples, the background behind the robot is replaced with a real indoor photo with depth, one of 8,000 frames from the TUM (1,829), NYU (4,302) and SUN RGB-D (1,869) datasets, and half the time the table gets a real photo texture. The teachers still see the clean frame.
 
 We tested this on a version without PioneerNet-B's additions, called B2a: back to small DINOv2-S and DeFM-S teachers, no synthetic boxes, no extra scenes. B2a alone scored 0.5% in the unseen rooms. Adding the real photos to it, and nothing else, gave **61%**. That became our first release, **v13**.
 
@@ -101,7 +101,7 @@ We chose v13 because the unseen rooms are what the real robot will face, and the
 
 ## Step 4: one encoder for three tasks (v16 to v18)
 
-v13 was distilled on peg insertion only. On drawer stow, a task it never saw, it kept working when the scene changed, but it reached only 18% in the clean scene, against DINOv3's 50%. So we distilled on all three of our tasks (peg insertion, drawer stow and zip tie), and replaced a quarter of every training batch with a whole real indoor RGB-D frame that gets only the lighting, colour and sensor corruptions. Those frames keep the encoder matching its teachers on real scenes, not just on our simulator.
+v13 was distilled on peg insertion only. On drawer stow, a task it never saw, it kept working when the scene changed, but it reached only 18% in the clean scene, against DINOv3's 50%. So we distilled on all three of our tasks (28,020 peg-insertion frames, 15,229 drawer-stow and 8,530 zip-tie, each with a chest and a wrist image), and replaced a quarter of every training batch with a whole real indoor RGB-D frame that gets only the lighting, colour and sensor corruptions. Those frames keep the encoder matching its teachers on real scenes, not just on our simulator.
 
 - **v16** also swapped the colour teacher for DINOv3 ViT-B itself. Drawer stow improved, but peg insertion lost precision: the robot grasped and lined up the peg, then missed the insertion, and unseen rooms dropped to 37%.
 - **v17** went back to v13's DINOv2-S and DeFM-S teachers. Better (44% in unseen rooms), but still short of v13: three tasks plus real frames in the same 20,000 training steps spread the training too thin.
