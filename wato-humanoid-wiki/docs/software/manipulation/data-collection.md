@@ -2,6 +2,7 @@
 id: data-collection
 title: Data Collection
 description: The light-box workspace used to collect manipulation data.
+slug: /software/data-collection
 sidebar_position: 2.5
 ---
 

@@ -23,6 +23,7 @@
 .post-card-title { font-size: 1.6rem; line-height: 1.3; margin: 0 0 0.5rem; }
 .post-card-title a { color: var(--c-primary); }
 .post-title { font-size: 3rem; line-height: 1.2; margin: 0 0 0.75rem; }
+.post-series { display: block; margin-top: 0.4rem; font-size: 1.25rem; font-weight: 500; color: var(--c-text-muted); }
 .post-meta { color: var(--c-emph-800); font-size: 0.95rem; margin-bottom: 0.75rem; }
 .post-authors { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
 .post-author { font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; }

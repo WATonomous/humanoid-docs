@@ -2,6 +2,7 @@
 id: arm-kinematics
 title: Arm Kinematics & IK
 description: Bimanual inverse kinematics, the Jacobian IK controller, and the arm DH parameters.
+slug: /software/arm-kinematics
 sidebar_position: 1
 ---
 

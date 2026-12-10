@@ -1,0 +1,9 @@
+{
+  "label": "Design",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/electrical/limb-pdb/design",
+    "description": "Design pages for the limb power distribution boards."
+  }
+}

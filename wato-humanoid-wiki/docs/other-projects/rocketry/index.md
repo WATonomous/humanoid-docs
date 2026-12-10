@@ -1,7 +1,7 @@
 ---
 id: index
 title: TVC Rocket
-description: TVC rocketry spinoff project from the WATonomous Humanoid team.
+description: TVC rocketry spinoff project from the Pioneer Humanoid team.
 ascii: rocket
 kicker: Project
 image: /img/humanoid/rocketry/pioneer-liftoff.jpg
