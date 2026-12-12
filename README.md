@@ -25,7 +25,7 @@ cd wato-humanoid-wiki
 npm run start
 ```
 
-This will start a local server at http://localhost:3000/humanoid-docs/ that automatically rebuilds and refreshes when you make changes.
+This will start a local server at http://localhost:3000/ that automatically rebuilds and refreshes when you make changes.
 
 ### Build (one-time)
 
