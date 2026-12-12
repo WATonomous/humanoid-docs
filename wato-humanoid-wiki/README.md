@@ -1,10 +1,10 @@
 # WATonomous Humanoid docs site
 
-The docs and blog are Markdown files. A small static-site generator in this folder turns them into the site at https://watonomous.github.io/humanoid-docs/. It's our own code, so the look can be changed freely.
+The docs and blog are Markdown files. A small static-site generator in this folder turns them into the site at https://pioneerhumanoid.ca/. It's our own code, so the look can be changed freely.
 
 ```bash
 npm install
-npm start          # dev server at http://localhost:3000/humanoid-docs/, rebuilds + reloads on save
+npm start          # dev server at http://localhost:3000/, rebuilds + reloads on save
 npm run build      # production build into build/
 npm run serve      # preview build/
 ```
@@ -37,7 +37,7 @@ Text, **bold**, [links to other pages](./whole-body.md), images and videos:
 
 - `docs/foo/index.md` is the page for the `foo` section (`/foo`). Other files in the folder are its sub-pages (`/foo/bar`).
 - `docs/foo/_category_.json` sets the section's sidebar label and position.
-- Images and videos go in `static/img/...` and are referenced as `/img/...` (no `/humanoid-docs/` prefix needed).
+- Images and videos go in `static/img/...` and are referenced as `/img/...`.
 
 **Blog posts**: add `blog/YYYY-MM-DD-some-name.md`:
 

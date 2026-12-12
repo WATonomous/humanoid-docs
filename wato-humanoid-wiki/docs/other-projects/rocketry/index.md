@@ -13,4 +13,4 @@ A spinoff project from the members of the humanoid team in building a thrust-vec
 
 ![](/img/humanoid/videos/tvc-rocket.mp4)
 
-<a class="link-card" href="/blog/tvc-rocket"><span class="link-card-thumb" style={{backgroundImage: "url(/humanoid-docs/img/humanoid/rocketry/pioneer-on-pad.jpg)"}}></span><span class="link-card-body"><span class="link-card-kicker">Blog</span><span class="link-card-title">How we built a Thrust Vector Control (TVC) Rocket</span><span class="link-card-cta">Read the blog <span aria-hidden="true">→</span></span></span></a>
+<a class="link-card" href="/blog/tvc-rocket"><span class="link-card-thumb" style={{backgroundImage: "url(/img/humanoid/rocketry/pioneer-on-pad.jpg)"}}></span><span class="link-card-body"><span class="link-card-kicker">Blog</span><span class="link-card-title">How we built a Thrust Vector Control (TVC) Rocket</span><span class="link-card-cta">Read the blog <span aria-hidden="true">→</span></span></span></a>
