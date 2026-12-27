@@ -8,9 +8,9 @@ image: /img/humanoid/pioneer-home/goto-poster.jpg
 
 **Goal:** film a room with an ordinary iPhone, and get back a copy of it that Pioneer can find itself in, walk around in and bump into. The result is two apps. **Pioneer Home** on the iPhone does the scanning, and **Pioneer Studio** on a Mac builds the room. Then you can type "the treadmill" and watch Pioneer walk to it.
 
-![](/img/humanoid/pioneer-home/goto.mp4 "poster=/img/humanoid/pioneer-home/goto-poster.jpg")
+![](/img/humanoid/pioneer-home/demo.mp4 "poster=/img/humanoid/pioneer-home/demo-poster.jpg")
 
-*A real basement, scanned with an iPhone 17. Pioneer finds "the treadmill" and then "the globe" in the scan and plans its own way there. This is a simulation: the room is a 3D model, and the text box is drawn on top for the video.*
+*The whole thing in under two minutes (with music). Two real rooms, scanned with an iPhone 17. The phone clips are screen recordings, and Pioneer is simulated.*
 
 {/* truncate */}
 
@@ -134,6 +134,10 @@ The newest part is a text box. Type a thing, and Pioneer walks to it:
 
 ![Three scan photos with a red box around the treadmill, and a floor map with the path from Pioneer to the treadmill](/img/humanoid/pioneer-home/goto-treadmill.jpg)
 *Figure 7: "the treadmill". Three of the nine photos that agreed, and the path that was planned.*
+
+![](/img/humanoid/pioneer-home/goto.mp4 "poster=/img/humanoid/pioneer-home/goto-poster.jpg")
+
+*Pioneer finds "the treadmill" and then "the globe" in the scan and plans its own way there. The room is the 3D model, and the text box is drawn on top for the video.*
 
 We tried 32 phrases in the basement:
 
