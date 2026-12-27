@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -8 886 374" width="886" height="374"><rect x="-16" y="-8" width="886" height="374" rx="10" fill="#EEF6FC" stroke="#E2E6E6"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#566F82"/></marker></defs>
+<g font-family="DM Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<text x="85" y="22" text-anchor="middle" font-size="12.5" font-weight="600" letter-spacing=".6" fill="#2B6FA3">ON THE IPHONE</text>
+<text x="385" y="22" text-anchor="middle" font-size="12.5" font-weight="600" letter-spacing=".6" fill="#2B6FA3">ON THE MAC</text>
+<text x="767" y="22" text-anchor="middle" font-size="12.5" font-weight="600" letter-spacing=".6" fill="#2B6FA3">WHAT PIONEER CAN DO</text>
+<rect x="0" y="137" width="170" height="86" rx="11" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="85.0" y="167" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Scan</text>
+<text x="85.0" y="186" text-anchor="middle" font-size="12.5" fill="#566F82">photos + where the</text>
+<text x="85.0" y="203" text-anchor="middle" font-size="12.5" fill="#566F82">phone was (ARKit)</text>
+<rect x="210" y="137" width="140" height="86" rx="11" fill="#D3E7F7" stroke="#4A9AD8" stroke-width="1.5"/>
+<text x="280.0" y="167" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">3D map</text>
+<text x="280.0" y="186" text-anchor="middle" font-size="12.5" fill="#566F82">camera positions,</text>
+<text x="280.0" y="203" text-anchor="middle" font-size="12.5" fill="#566F82">depth, mesh</text>
+<rect x="400" y="40" width="210" height="58" rx="11" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="505.0" y="65" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Place memory</text>
+<text x="505.0" y="84" text-anchor="middle" font-size="12.5" fill="#566F82">“Have I seen this before?”</text>
+<path d="M350 180 C378 180 372 69 394 69" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="400" y="122" width="210" height="58" rx="11" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="505.0" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Photo view</text>
+<text x="505.0" y="166" text-anchor="middle" font-size="12.5" fill="#566F82">what the room looks like</text>
+<path d="M350 180 C378 180 372 151 394 151" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="400" y="204" width="210" height="58" rx="11" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="505.0" y="229" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Floor map</text>
+<text x="505.0" y="248" text-anchor="middle" font-size="12.5" fill="#566F82">where there is room to walk</text>
+<path d="M350 180 C378 180 372 233 394 233" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="400" y="286" width="210" height="58" rx="11" fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="505.0" y="311" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Physics room</text>
+<text x="505.0" y="330" text-anchor="middle" font-size="12.5" fill="#566F82">what is solid, what can move</text>
+<path d="M350 180 C378 180 372 315 394 315" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<path d="M170 180 H204" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<rect x="680" y="68" width="174" height="84" rx="11" fill="#D3E7F7" stroke="#4A9AD8" stroke-width="1.5"/>
+<text x="767.0" y="97" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Follow me</text>
+<text x="767.0" y="116" text-anchor="middle" font-size="12.5" fill="#566F82">stands where you stand,</text>
+<text x="767.0" y="133" text-anchor="middle" font-size="12.5" fill="#566F82">in the photo view</text>
+<rect x="680" y="232" width="174" height="84" rx="11" fill="#D3E7F7" stroke="#4A9AD8" stroke-width="1.5"/>
+<text x="767.0" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#12324A">Go to… and push</text>
+<text x="767.0" y="280" text-anchor="middle" font-size="12.5" fill="#566F82">walks to what you type,</text>
+<text x="767.0" y="297" text-anchor="middle" font-size="12.5" fill="#566F82">moves the furniture</text>
+<path d="M610 69 C645 69 640 100 674 100" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<path d="M610 151 C645 151 640 120 674 120" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<path d="M610 233 C645 233 640 264 674 264" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+<path d="M610 315 C645 315 640 284 674 284" fill="none" stroke="#8FA6B7" stroke-width="1.7" marker-end="url(#ah)"/>
+</g></svg>

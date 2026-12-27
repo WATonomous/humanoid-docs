@@ -26,3 +26,7 @@ Software and machine learning for Pioneer, split by topic:
 **Simulation**
 
 - [Simulation](/software/simulation) — fin ray finger bending, deformable object physics and hand manipulation
+
+**Mapping**
+
+- [Pioneer Home](/software/pioneer-home) — scan a room with an iPhone, then walk Pioneer through it on a phone or in simulation
