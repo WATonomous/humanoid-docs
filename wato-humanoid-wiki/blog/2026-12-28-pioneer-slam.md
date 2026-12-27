@@ -159,6 +159,4 @@ For a desk and a laptop, you should. Having our own means we can change any part
 
 ## Credits
 
-Allen built the tracker, from the features to bundle adjustment, and ran the building and ORB-SLAM3 tests. Andre built loop closure and the incremental pose graph behind it. Bhavya built the first GTSAM backend and the IMU fusion. Abbas wrote the first prototype and the structure everything sits in, Alex the first evaluation tools, and Emily the live viewer layout. Thanks to WATonomous' F1TENTH team for the recording.
-
-It stands on a lot of open work: [XFeat](https://arxiv.org/abs/2404.19174), [LightGlue](https://arxiv.org/abs/2306.13643), [GTSAM](https://gtsam.org/), [Kornia](https://github.com/kornia/kornia) and [MuJoCo](https://mujoco.org/), with ideas from [ORB-SLAM3](https://arxiv.org/abs/2007.11898), [RTAB-Map](https://github.com/introlab/rtabmap), VINS-Fusion and Kimera. The photos in figures 2, 3 and 4 are from the [TUM RGB-D dataset](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) (CC BY 4.0).
+Pioneer SLAM stands on a lot of open work: [XFeat](https://arxiv.org/abs/2404.19174), [LightGlue](https://arxiv.org/abs/2306.13643), [GTSAM](https://gtsam.org/), [Kornia](https://github.com/kornia/kornia) and [MuJoCo](https://mujoco.org/), with ideas from [ORB-SLAM3](https://arxiv.org/abs/2007.11898), [RTAB-Map](https://github.com/introlab/rtabmap), VINS-Fusion and Kimera. The photos in figures 2, 3 and 4 are from the [TUM RGB-D dataset](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) (CC BY 4.0).
