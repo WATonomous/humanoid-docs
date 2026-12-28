@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -8 886 330" width="886" height="330"><rect x="-16" y="-8" width="886" height="330" rx="10" fill="#EEF6FC" stroke="#E2E6E6"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#566F82"/></marker></defs>
+<g font-family="DM Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" text-anchor="middle">
+<g font-size="12.5" font-weight="600" letter-spacing=".6" fill="#2B6FA3">
+<text x="80" y="22">WHAT GOES IN</text><text x="310" y="22">EVERY FRAME</text><text x="545" y="22">EVERY KEYFRAME</text><text x="772" y="22">WHAT COMES OUT</text></g>
+<g fill="#FBF8F1" stroke="#A9C2D6" stroke-width="1.5">
+<rect x="0" y="48" width="160" height="66" rx="11"/><rect x="0" y="137" width="160" height="66" rx="11"/><rect x="0" y="226" width="160" height="66" rx="11"/>
+<rect x="450" y="48" width="190" height="76" rx="11"/></g>
+<g fill="#D3E7F7" stroke="#4A9AD8" stroke-width="1.5">
+<rect x="215" y="96" width="190" height="148" rx="11"/><rect x="450" y="206" width="190" height="76" rx="11"/><rect x="690" y="201" width="164" height="86" rx="11"/></g>
+<g font-size="15" font-weight="600" fill="#12324A">
+<text x="80" y="76">Colour + depth</text><text x="80" y="165">Gyro</text><text x="80" y="254">Joint angles</text>
+<text x="310" y="124">Tracker</text><text x="545" y="80">Loop closure</text><text x="545" y="238">Pose graph</text><text x="772" y="231">Corrected path</text></g>
+<g font-size="12.5" fill="#566F82">
+<text x="80" y="96">one RGB-D camera</text><text x="80" y="185">how fast it turns</text><text x="80" y="274">where the arms are</text>
+<text x="310" y="150">1. ignore the arms</text><text x="310" y="171">2. find points (XFeat)</text><text x="310" y="192">3. match them (LighterGlue)</text><text x="310" y="213">4. solve for the motion</text>
+<text x="545" y="101">“Have I been here before?”</text><text x="545" y="259">make it all agree (GTSAM)</text>
+<text x="772" y="252">where Pioneer is,</text><text x="772" y="269">and where it has been</text></g>
+<g fill="none" stroke="#8FA6B7" stroke-width="1.7">
+<path d="M160 81 C190 81 180 140 209 140" marker-end="url(#ah)"/><path d="M160 170 H209" marker-end="url(#ah)"/><path d="M160 259 C190 259 180 200 209 200" marker-end="url(#ah)"/>
+<path d="M405 140 C430 140 420 86 444 86" marker-end="url(#ah)"/><path d="M405 200 C430 200 420 244 444 244" marker-end="url(#ah)"/>
+<path d="M545 124 V200" marker-end="url(#ah)"/><path d="M640 244 H684" marker-end="url(#ah)"/></g>
+<text x="553" y="168" text-anchor="start" font-size="12.5" fill="#566F82">places that match</text>
+</g></svg>

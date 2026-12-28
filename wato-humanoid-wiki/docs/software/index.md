@@ -23,6 +23,10 @@ Software and machine learning for Pioneer, split by topic:
 - [In-Hand Manipulation](/software/reinforcement-learning/in-hand-manipulation) — reorienting a cube in the Wato hand
 - [Badminton](/software/badminton) — shuttlecock tracking on real footage and RL serve returns in sim
 
+**Perception**
+
+- [Pioneer SLAM](/software/pioneer-slam) — how Pioneer will know where it is from one depth camera, tested against LiDAR and ORB-SLAM3
+
 **Simulation**
 
 - [Simulation](/software/simulation) — fin ray finger bending, deformable object physics and hand manipulation
