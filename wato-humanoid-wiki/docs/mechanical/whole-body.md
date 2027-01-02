@@ -51,9 +51,11 @@ a positive Hip_A spreads the leg outward, a positive Ankle_P points the toes dow
 | Hip_F | Hip pitch | −20 to +90 |
 | Hip_A | Hip roll | −10 to +60 |
 | Hip_R | Hip yaw | −30 to +90 |
-| Knee | Knee pitch | −65 to 0 |
+| Knee | Knee pitch | −100 to 0 |
 | Ankle_P | Ankle pitch | −30 to +50 |
 | Ankle_R | Ankle roll | −15 to +15 |
+
+Ankle roll depends on ankle pitch: the full ±15 is available from 30 toes up to 5 toes down. At full toes down (50) it is about ±3.
 
 ## Arm Joint Limits
 
@@ -68,3 +70,5 @@ The range of motion the arm is designed for, the same on both arms. It covers th
 | Forearm roll | −110 to +110 |
 | Wrist pitch | −60 to +60 |
 | Wrist yaw | −90 to +90 |
+
+Shoulder roll inward (the −20 end) depends on shoulder pitch: about 20 is available with the arm raised 90 forward, and about 10 with the arm hanging down.

@@ -64,7 +64,7 @@ A wearable, bimanual leader arm for teleoperation: two arms that mirror Pioneer'
 | Hip | Pitch (Hip_F) | AKH70-48 | −20 to +90 |
 | Hip | Yaw (Hip_R) | AK80-64 KV80 | −30 to +90 |
 | Hip | Roll (Hip_A) | AK80-64 KV80 | −10 to +60 |
-| Knee | Pitch | AKH70-48 | −65 to 0 |
+| Knee | Pitch | AKH70-48 | −100 to 0 |
 | Ankle | Pitch (Ankle_P) | AK60-39 V3.0 KV80 | −30 to +50 |
 | Ankle | Roll (Ankle_R) | AK60-39 V3.0 KV80 | −15 to +15 |
 
